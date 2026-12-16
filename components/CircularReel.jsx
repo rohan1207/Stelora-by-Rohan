@@ -129,7 +129,7 @@ export default function CircularReel() {
             transition={{ duration: 0.7, delay: 0.05 }}
             className="stelora-heading stelora-heading--lg"
           >
-            Designed to swipe
+            Designed to swipe. Built to communicate.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -138,8 +138,8 @@ export default function CircularReel() {
             transition={{ duration: 0.65, delay: 0.1 }}
             className="stelora-lede stelora-lede--center max-w-md"
           >
-            Multi-frame stories for travel, fashion, education, and brands that lead with
-            personality.
+            From finance explainers and education to culture-led humour and premium lifestyle
+            storytelling, explore our multi-frame creative work.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 8 }}

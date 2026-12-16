@@ -169,85 +169,80 @@ export default function Footer() {
         </div>
 
         {/* Columns */}
-        <div className="grid gap-12 border-b border-stelora-line/80 py-12 md:grid-cols-2 md:gap-10 md:py-16 lg:grid-cols-4 lg:gap-8">
-          <div>
+        <div className="footer-cols border-b border-stelora-line/80">
+          <div className="footer-cols__cta">
             <Link
               href="/contact"
-              className="btn-pill btn-pill-outline inline-flex px-6 py-3.5 text-[0.72rem] text-stelora-navy"
+              className="btn-pill btn-pill-outline inline-flex px-6 py-3.5 text-[0.78rem] text-stelora-navy"
             >
               <span aria-hidden>↗</span>
               <span>Work with us</span>
             </Link>
           </div>
 
-          <div className="space-y-10">
-            <div>
+          <div className="footer-cols__grid">
+            <div className="footer-col">
               <SectionSticker small>Hello</SectionSticker>
               <a
                 href={`mailto:${SITE.email}`}
-                className="mt-4 block font-body text-[0.95rem] text-stelora-ink transition-colors hover:text-stelora-navy"
+                className="footer-col__email"
               >
                 {SITE.email}
               </a>
-              <p className="mt-3 font-body text-[0.88rem] leading-relaxed text-stelora-muted">
+              <p className="footer-col__text">
                 Headquarters
                 <br />
                 {SITE.location}
               </p>
-              <p className="mt-3 font-body text-[0.88rem] leading-relaxed text-stelora-muted">
+              <p className="footer-col__text">
                 Studio
                 <br />
-                Social · SEO · Brand · Ads · Web
+                {SITE.footerServices}
               </p>
             </div>
-            <div>
+
+            <div className="footer-col">
               <SectionSticker small>Opening hours</SectionSticker>
-              <p className="mt-4 font-body text-[0.88rem] leading-relaxed text-stelora-muted">
+              <p className="footer-col__text">
                 Monday to Friday
                 <br />
                 9AM – 6PM IST
               </p>
             </div>
-          </div>
 
-          <div>
-            <SectionSticker small>Social</SectionSticker>
-            <ul className="mt-4 space-y-2.5">
-              {SOCIAL.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    {...(item.href.startsWith("http")
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="font-display text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-stelora-ink transition-colors hover:text-stelora-navy"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="footer-col">
+              <SectionSticker small>Social</SectionSticker>
+              <ul className="footer-col__links">
+                {SOCIAL.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      {...(item.href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div>
-            <SectionSticker small>Other</SectionSticker>
-            <ul className="mt-4 space-y-2.5">
-              {OTHER.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="font-display text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-stelora-ink transition-colors hover:text-stelora-navy"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="footer-col">
+              <SectionSticker small>Other</SectionSticker>
+              <ul className="footer-col__links">
+                {OTHER.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href}>{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-center gap-8 pt-8 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-10">
+        <div className="footer-bar">
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Stelora Media home">
             <Image
               src="/logo.webp"
@@ -258,9 +253,9 @@ export default function Footer() {
             />
           </Link>
 
-          <div className="max-w-md text-center font-body text-[0.72rem] leading-relaxed text-stelora-muted md:flex-1">
+          <div className="footer-bar__copy">
             <p>All content © Stelora Media {YEAR}</p>
-            <p className="mt-1">
+            <p>
               Designed and developed by{" "}
               <span className="font-semibold text-stelora-navy">Stelora Media</span>
             </p>
@@ -269,7 +264,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={scrollTop}
-            className="btn-pill btn-pill-outline shrink-0 px-5 py-2.5 text-[0.68rem] text-stelora-navy"
+            className="btn-pill btn-pill-outline shrink-0 px-5 py-2.5 text-[0.72rem] text-stelora-navy"
           >
             <span aria-hidden>↑</span>
             <span>Back to top</span>

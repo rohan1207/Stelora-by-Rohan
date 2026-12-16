@@ -7,7 +7,7 @@ const PROP_IMG = "/content/about/about-camera-prop.png";
 
 const FEATURES = [
   {
-    title: "Strategy That Works",
+    title: "Understand the business",
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
         <circle cx="12" cy="12" r="8" />
@@ -17,7 +17,7 @@ const FEATURES = [
     ),
   },
   {
-    title: "Design That Speaks",
+    title: "Design the approach",
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
         <rect x="4" y="5" width="16" height="12" rx="2" />
@@ -26,7 +26,7 @@ const FEATURES = [
     ),
   },
   {
-    title: "Build That Scales",
+    title: "Execute with care",
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
         <path d="M8 8 4 12l4 4M16 8l4 4-4 4M13 6l-2 12" />
@@ -34,7 +34,7 @@ const FEATURES = [
     ),
   },
   {
-    title: "Content That Performs",
+    title: "Learn from evidence",
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
         <path d="M4 18V10M10 18V6M16 18v-7M20 18V8" />
@@ -44,9 +44,9 @@ const FEATURES = [
 ];
 
 const STATS = [
-  { value: "50+", label: "Brands Partnered" },
-  { value: "120+", label: "Projects Delivered" },
-  { value: "4+", label: "Years of Experience" },
+  { value: "Pune", label: "Based, working pan-India" },
+  { value: "One team", label: "Strategy to performance" },
+  { value: "India+", label: "International-facing projects" },
 ];
 
 /**
@@ -76,7 +76,7 @@ export default function AboutHero() {
             transition={{ duration: 0.65, delay: 0.05 }}
             className="about-hero__title stelora-heading stelora-heading--xl"
           >
-            A Creative Studio for Brands that Mean Business.
+            A creative team that thinks like a growth partner.
           </motion.h1>
 
           <motion.p
@@ -85,8 +85,9 @@ export default function AboutHero() {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="about-hero__body stelora-lede"
           >
-            Stelora Media is a digital design &amp; development studio that helps brands grow through
-            strategy, design, content and technology.
+            An independent creative and digital growth agency based in Pune — content, paid media,
+            brand identity, digital experiences and production for brands that need to be seen,
+            understood and chosen.
           </motion.p>
 
           <motion.div
@@ -155,8 +156,8 @@ export default function AboutHero() {
               Our Mission
             </SectionSticker>
             <p className="about-hero__mission-body">
-              To turn ideas into impactful brand experiences that look great, work smart and deliver
-              results.
+              Good work starts with understanding the business. We connect creative thinking with
+              commercial intent — from the first brief to the final report.
             </p>
           </div>
 

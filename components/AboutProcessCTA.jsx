@@ -133,15 +133,17 @@ export default function AboutProcessCTA() {
               <SectionSticker small onDark>
                 Let&apos;s build together
               </SectionSticker>
-              <h3 className="about-process__cta-title">Ready to grow your brand?</h3>
+              <h3 className="about-process__cta-title">
+                Let&apos;s make the next chapter of your brand count.
+              </h3>
             </div>
             <div className="about-process__cta-right">
               <p className="about-process__cta-body">
-                Book a free strategy call and we&apos;ll map out where your social, paid media
-                or website has the most upside.
+                Tell us what you are building and where you want to go. We&apos;ll help map the
+                disciplines that matter next.
               </p>
               <Link href="/contact" className="about-process__cta-btn">
-                <span>Book a Strategy Call</span>
+                <span>Work with us</span>
                 <span aria-hidden>↗</span>
               </Link>
             </div>

@@ -1,14 +1,11 @@
 import PageShell from "@/components/PageShell";
 import ServicesPassageHero from "@/components/ServicesPassageHero";
 import ServicesShowcase from "@/components/ServicesShowcase";
+import { SEO } from "@/data/siteContent";
 
 export default function ServicesPage() {
   return (
-    <PageShell
-      bare
-      title="Services"
-      description="Performance marketing, social media, websites, and branding from Stelora Media."
-    >
+    <PageShell bare title={SEO.services.title} description={SEO.services.description}>
       <ServicesPassageHero />
       <ServicesShowcase />
     </PageShell>

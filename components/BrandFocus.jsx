@@ -40,8 +40,8 @@ export default function BrandFocus() {
         />
 
         <p className="mt-8 max-w-md font-body text-[0.88rem] leading-relaxed text-stelora-muted md:mt-10 md:text-[0.95rem]">
-          Performance marketing, social media, and web development for brands that want
-          measurable growth — from Pune, across India.
+          We connect creative thinking with commercial intent — clarity, stronger recognition,
+          qualified enquiries, a better digital experience or a more efficient customer journey.
         </p>
       </div>
     </section>

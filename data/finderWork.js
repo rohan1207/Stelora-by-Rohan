@@ -1,533 +1,1236 @@
-/** Stelora work desk — real domains → folders → project cards from the pitch kit. */
+/** Stelora work desk — synced from content pack work_desk + projects. */
 
 export const FINDER_DOMAINS = [
   {
-    id: "social",
-    label: "Social",
-    path: "Social",
-    icon: "social",
-    blurb: "Content, community, and campaigns built to engage and grow.",
-    folders: [
+    "id": "social",
+    "label": "Social",
+    "path": "Social",
+    "icon": "social",
+    "blurb": "Build a recognisable brand voice and a repeatable content system across the platforms that matter.",
+    "folders": [
       {
-        id: "content-strategy",
-        label: "Strategy & Content",
-        color: "#1A307B",
-        icon: "grid",
-        projects: [
+        "id": "strategy-and-content",
+        "label": "Strategy & Content",
+        "color": "#1A307B",
+        "icon": "grid",
+        "projects": [
           {
-            id: "platform-strategies",
-            title: "Platform-wise Content Strategies",
-            tag: "Strategy",
-            metric: "Always-on",
-            summary:
-              "Channel-specific calendars, hooks, and formats so every post serves growth — not noise.",
-            cover: "/content/posts/carousel-1.png",
+            "id": "taurus-group",
+            "title": "Taurus Group",
+            "tag": "Financial services",
+            "metric": "Social",
+            "summary": "A restrained visual system and editorial planning help deliver educational content without diluting financial nuance.",
+            "cover": "/content/ads/ad-shot-1.png",
+            "href": "/case-studies/taurus-group"
           },
           {
-            id: "scroll-stopping-posts",
-            title: "Scroll-stopping Static Posts",
-            tag: "Content",
-            metric: "Feed-first",
-            summary:
-              "Design-led carousels and single frames engineered for saves, shares, and brand recall.",
-            cover: "/content/posts/carousel-2.png",
+            "id": "shopglobal",
+            "title": "ShopGlobal",
+            "tag": "International e-commerce",
+            "metric": "Social",
+            "summary": "We paired culturally specific humour and everyday NRI moments with product discovery and a more intuitive shopping experience. The creative system includes recurring characters Nim and Nok.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/shopglobal"
           },
           {
-            id: "trend-reels",
-            title: "Trend-aligned Reels",
-            tag: "Video",
-            metric: "256K+ views",
-            summary:
-              "Reel systems that ride culture without losing brand voice — built for reach and retention.",
-            cover: "/content/reels/1.png",
+            "id": "codingzen",
+            "title": "CodingZen",
+            "tag": "Education",
+            "metric": "Social",
+            "summary": "We created educational content with project-led storytelling, parent-facing hooks, multichannel publishing and search-led articles.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/codingzen"
           },
           {
-            id: "brand-films",
-            title: "Brand Films",
-            tag: "Film",
-            metric: "Story-led",
-            summary:
-              "Short-form brand films and narrative cuts that turn campaigns into lasting impressions.",
-            cover: "/content/reels/2.png",
+            "id": "house-of-seya",
+            "title": "House of Seya",
+            "tag": "Luxury",
+            "metric": "Social",
+            "summary": "We developed feeling-first brand communication, understated editorial content and search-led storytelling around real-life jewellery habits.",
+            "cover": "/content/creatives/purple-elegance.jpg",
+            "href": "/case-studies/house-of-seya"
           },
-        ],
+          {
+            "id": "my-notice-track",
+            "title": "My Notice Track",
+            "tag": "B2B",
+            "metric": "Brand",
+            "summary": "We developed a trust-led identity and a structured motion/content system, using clear explanations and verified source material.",
+            "cover": "/content/posts/carousel-2.png",
+            "href": "/case-studies/my-notice-track"
+          },
+          {
+            "id": "deham-naturecure",
+            "title": "Deham Naturecure",
+            "tag": "Health",
+            "metric": "Social",
+            "summary": "We built nature-led storytelling and educational communication around the property, treatments, sattvic living and retreat experiences, with search-led content and enquiry-oriented campaign concepts.",
+            "cover": "/content/creatives/purple-elegance.jpg",
+            "href": "/case-studies/deham-naturecure"
+          },
+          {
+            "id": "savory-delights",
+            "title": "Savory Delights",
+            "tag": "Food",
+            "metric": "Social",
+            "summary": "We built food-led creative campaigns, local marketing ideas and founder storytelling centred on recognisable menu occasions.",
+            "cover": "/content/posts/carousel-3.png"
+          },
+          {
+            "id": "azzir-events-azee",
+            "title": "Azzir Events / Azee",
+            "tag": "Events",
+            "metric": "Social",
+            "summary": "We planned city-specific campaigns, a modern visual system, platform audits and a growth roadmap spanning discovery, SEO/ASO and app acquisition.",
+            "cover": "/content/creatives/art-design.jpg",
+            "href": "/case-studies/azzir-events-azee"
+          },
+          {
+            "id": "label-pearl-lotus",
+            "title": "Label Pearl & Lotus",
+            "tag": "Fashion",
+            "metric": "Social",
+            "summary": "We developed approachable style concepts and editorial carousel ideas that highlight comfort and versatility.",
+            "cover": "/content/creatives/purple-elegance.jpg"
+          },
+          {
+            "id": "amaraa-journeyys",
+            "title": "Amaraa Journeyys",
+            "tag": "Travel",
+            "metric": "Social",
+            "summary": "We developed editorial LinkedIn content and visual directions inspired by travel memories and experiences.",
+            "cover": "/content/creatives/kenya-unexpected.jpg"
+          },
+          {
+            "id": "digestaveda",
+            "title": "Digestaveda",
+            "tag": "Health",
+            "metric": "Social",
+            "summary": "We worked on wellness content and seasonal creative communication.",
+            "cover": "/content/creatives/honest-conversations.png"
+          },
+          {
+            "id": "bedazzled-by-sana-pathan",
+            "title": "Bedazzled by Sana Pathan",
+            "tag": "Lifestyle",
+            "metric": "Social",
+            "summary": "We developed appointment-focused beauty campaign communication.",
+            "cover": "/content/reels/2.png"
+          }
+        ]
       },
       {
-        id: "community-insights",
-        label: "Community & Insights",
-        color: "#0C1638",
-        icon: "users",
-        projects: [
+        "id": "community-and-insights",
+        "label": "Community & Insights",
+        "color": "#0C1638",
+        "icon": "users",
+        "projects": [
           {
-            id: "daily-community",
-            title: "Daily Community Management",
-            tag: "Community",
-            metric: "Day-to-day",
-            summary:
-              "Replies, rituals, and brand-safe moderation that keep audiences warm and engaged.",
-            cover: "/content/posts/carousel-3.png",
+            "id": "codingzen",
+            "title": "CodingZen",
+            "tag": "Education",
+            "metric": "Social",
+            "summary": "We created educational content with project-led storytelling, parent-facing hooks, multichannel publishing and search-led articles.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/codingzen"
           },
           {
-            id: "reporting-cadence",
-            title: "Weekly + Monthly Reporting",
-            tag: "Insights",
-            metric: "Clear KPIs",
-            summary:
-              "Performance snapshots and next-step recommendations leadership can act on.",
-            cover: "/content/posts/post-2.png",
+            "id": "proprise",
+            "title": "Proprise",
+            "tag": "Interiors",
+            "metric": "Performance",
+            "summary": "We supported property shoots, social media management and digital marketing, with campaign reporting to assess visibility.",
+            "cover": "/content/ads/pune-real-estate.png",
+            "href": "/case-studies/proprise"
           },
           {
-            id: "puneri-pratik",
-            title: "Puneri Pratik — Engagement Lift",
-            tag: "Case study",
-            metric: "276,849 engaged",
-            summary:
-              "High-engagement regional content that drove massive account interactions for Puneri Pratik.",
-            cover: "/content/reels/3.png",
-          },
-        ],
+            "id": "puneri-pratik",
+            "title": "Puneri Pratik",
+            "tag": "Creator",
+            "metric": "Social",
+            "summary": "The historical Stelora portfolio records creator performance figures; exact engagement scope and time window need original records.",
+            "cover": "/content/reels/3.png"
+          }
+        ]
       },
       {
-        id: "paid-social",
-        label: "Paid Social",
-        color: "#243A8C",
-        icon: "spark",
-        projects: [
+        "id": "paid-social",
+        "label": "Paid Social",
+        "color": "#243A8C",
+        "icon": "spark",
+        "projects": [
           {
-            id: "paid-amplification",
-            title: "Paid Social Amplification",
-            tag: "Meta",
-            metric: "96.4% ad reach",
-            summary:
-              "Boost and always-on Meta amplification that turns organic winners into paid scale.",
-            cover: "/content/ads/ad-shot-1.png",
+            "id": "catch-a-trip",
+            "title": "Catch A Trip",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "Stelora developed a revenue-focused paid marketing approach using destination-led creatives, clear pricing, seasonal urgency and WhatsApp nurturing.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/catch-a-trip"
           },
           {
-            id: "custom-retarget",
-            title: "Custom Audiences & Retargeting",
-            tag: "Reach",
-            metric: "+134.9% reach",
-            summary:
-              "Audience maps and retarget stacks that recovered interest and compounded visibility.",
-            cover: "/content/ads/ad-shot-2.png",
+            "id": "fimitee",
+            "title": "Fimitee",
+            "tag": "Fashion",
+            "metric": "Reported results",
+            "summary": "We refined purchase-focused campaigns, offer communication, audiences and the website journey, using weekend intent patterns to guide optimisation.",
+            "cover": "/content/creatives/vietnam-movement.jpg",
+            "href": "/case-studies/fimitee"
           },
-        ],
-      },
-    ],
+          {
+            "id": "the-arboreal-resort",
+            "title": "The Arboreal Resort",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "We combined resort storytelling, seasonal escape campaigns, search-led content and paid-media optimisation, measuring website actions separately from actual bookings.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/the-arboreal-resort"
+          },
+          {
+            "id": "exaltride",
+            "title": "ExaltRide",
+            "tag": "Automotive",
+            "metric": "Performance",
+            "summary": "We structured a product-led growth roadmap, creative testing and conversion-oriented product communication, then developed campaigns for hero products and sub-brands.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/exaltride"
+          }
+        ]
+      }
+    ]
   },
   {
-    id: "performance",
-    label: "Performance",
-    path: "Performance",
-    icon: "ads",
-    blurb: "Performance, social & web — built to convert.",
-    folders: [
+    "id": "performance",
+    "label": "Performance",
+    "path": "Performance",
+    "icon": "ads",
+    "blurb": "Connect paid-media creative and optimisation to meaningful actions across the customer journey.",
+    "folders": [
       {
-        id: "paid-media",
-        label: "Paid Advertising & Media",
-        color: "#1A307B",
-        icon: "ads",
-        projects: [
+        "id": "paid-acquisition",
+        "label": "Paid Acquisition",
+        "color": "#1A307B",
+        "icon": "grid",
+        "projects": [
           {
-            id: "google-search-display",
-            title: "Google Search + Display",
-            tag: "Google",
-            metric: "Intent-led",
-            summary:
-              "Search and display programs that capture demand and keep the brand visible across the funnel.",
-            cover: "/content/ads/ad-shot-3.png",
+            "id": "catch-a-trip",
+            "title": "Catch A Trip",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "Stelora developed a revenue-focused paid marketing approach using destination-led creatives, clear pricing, seasonal urgency and WhatsApp nurturing.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/catch-a-trip"
           },
           {
-            id: "meta-ads",
-            title: "Meta Ads — Instagram & Facebook",
-            tag: "Meta",
-            metric: "256,015 views / 30d",
-            summary:
-              "Creative testing and media buying that drove 256K+ views in 30 days — 87.7% from ads.",
-            cover: "/content/ads/automobile.png",
+            "id": "fimitee",
+            "title": "Fimitee",
+            "tag": "Fashion",
+            "metric": "Reported results",
+            "summary": "We refined purchase-focused campaigns, offer communication, audiences and the website journey, using weekend intent patterns to guide optimisation.",
+            "cover": "/content/creatives/vietnam-movement.jpg",
+            "href": "/case-studies/fimitee"
           },
           {
-            id: "youtube-trueview",
-            title: "YouTube TrueView",
-            tag: "YouTube",
-            metric: "Video reach",
-            summary:
-              "TrueView placements that put brand films and product stories in front of the right viewers.",
-            cover: "/content/reels/1.png",
+            "id": "the-arboreal-resort",
+            "title": "The Arboreal Resort",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "We combined resort storytelling, seasonal escape campaigns, search-led content and paid-media optimisation, measuring website actions separately from actual bookings.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/the-arboreal-resort"
           },
-        ],
+          {
+            "id": "exaltride",
+            "title": "ExaltRide",
+            "tag": "Automotive",
+            "metric": "Performance",
+            "summary": "We structured a product-led growth roadmap, creative testing and conversion-oriented product communication, then developed campaigns for hero products and sub-brands.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/exaltride"
+          }
+        ]
       },
       {
-        id: "funnels",
-        label: "Funnels & Conversions",
-        color: "#0C1638",
-        icon: "spark",
-        projects: [
+        "id": "reporting-and-optimisation",
+        "label": "Reporting & Optimisation",
+        "color": "#0C1638",
+        "icon": "users",
+        "projects": [
           {
-            id: "sales-funnel-setup",
-            title: "Sales Funnel Setup",
-            tag: "Funnels",
-            metric: "End-to-end",
-            summary:
-              "Offer → capture → nurture paths that turn attention into qualified pipeline.",
-            cover: "/content/posts/carousel-4.png",
+            "id": "catch-a-trip",
+            "title": "Catch A Trip",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "Stelora developed a revenue-focused paid marketing approach using destination-led creatives, clear pricing, seasonal urgency and WhatsApp nurturing.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/catch-a-trip"
           },
           {
-            id: "ecommerce-conversion",
-            title: "E-commerce Conversion Campaigns",
-            tag: "E-com",
-            metric: "Revenue focus",
-            summary:
-              "Catalog, UGC, and retarget hybrids engineered for cart recovery and repeat purchase.",
-            cover: "/content/posts/carousel-5.png",
+            "id": "fimitee",
+            "title": "Fimitee",
+            "tag": "Fashion",
+            "metric": "Reported results",
+            "summary": "We refined purchase-focused campaigns, offer communication, audiences and the website journey, using weekend intent patterns to guide optimisation.",
+            "cover": "/content/creatives/vietnam-movement.jpg",
+            "href": "/case-studies/fimitee"
           },
           {
-            id: "lead-qualification",
-            title: "Lead Gen + Qualification Workflows",
-            tag: "Leads",
-            metric: "Sales-ready",
-            summary:
-              "Forms, scoring, and handoff rituals so marketing delivers leads ops can close.",
-            cover: "/content/posts/carousel-6.png",
+            "id": "the-arboreal-resort",
+            "title": "The Arboreal Resort",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "We combined resort storytelling, seasonal escape campaigns, search-led content and paid-media optimisation, measuring website actions separately from actual bookings.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/the-arboreal-resort"
           },
-        ],
+          {
+            "id": "codingzen",
+            "title": "CodingZen",
+            "tag": "Education",
+            "metric": "Social",
+            "summary": "We created educational content with project-led storytelling, parent-facing hooks, multichannel publishing and search-led articles.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/codingzen"
+          },
+          {
+            "id": "proprise",
+            "title": "Proprise",
+            "tag": "Interiors",
+            "metric": "Performance",
+            "summary": "We supported property shoots, social media management and digital marketing, with campaign reporting to assess visibility.",
+            "cover": "/content/ads/pune-real-estate.png",
+            "href": "/case-studies/proprise"
+          }
+        ]
       },
       {
-        id: "testing-insights",
-        label: "Testing & Insights",
-        color: "#243A8C",
-        icon: "search",
-        projects: [
+        "id": "launch-strategy",
+        "label": "Launch Strategy",
+        "color": "#243A8C",
+        "icon": "spark",
+        "projects": [
           {
-            id: "heatmaps",
-            title: "Heatmaps",
-            tag: "UX insight",
-            metric: "Behaviour",
-            summary:
-              "On-page heat and scroll maps that show where users engage — and where they drop.",
-            cover: "/content/ads/ad-shot-1.png",
+            "id": "bodyguard",
+            "title": "BODYGUARD",
+            "tag": "Automotive",
+            "metric": "Production",
+            "summary": "We developed a launch narrative, pre-registration campaign framework and a cinematic, near-black automotive visual direction.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/bodyguard"
           },
           {
-            id: "ab-testing",
-            title: "A/B Testing",
-            tag: "Optimise",
-            metric: "Iterate",
-            summary:
-              "Creative and landing experiments that compound wins across paid and organic.",
-            cover: "/content/ads/ad-shot-2.png",
+            "id": "lumtor",
+            "title": "LÜMTOR",
+            "tag": "Automotive",
+            "metric": "Brand",
+            "summary": "We developed a light-led reveal concept in which two beams become the umlaut, with a restrained white visual environment and consistent identity.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/lumtor"
           },
-        ],
-      },
-    ],
+          {
+            "id": "azzir-events-azee",
+            "title": "Azzir Events / Azee",
+            "tag": "Events",
+            "metric": "Social",
+            "summary": "We planned city-specific campaigns, a modern visual system, platform audits and a growth roadmap spanning discovery, SEO/ASO and app acquisition.",
+            "cover": "/content/creatives/art-design.jpg",
+            "href": "/case-studies/azzir-events-azee"
+          }
+        ]
+      }
+    ]
   },
   {
-    id: "web",
-    label: "Web",
-    path: "Web",
-    icon: "web",
-    blurb: "Built for visibility, usability, and growth.",
-    folders: [
+    "id": "web",
+    "label": "Web",
+    "path": "Web",
+    "icon": "web",
+    "blurb": "Create digital experiences with clearer navigation, content and conversion intent.",
+    "folders": [
       {
-        id: "sites",
-        label: "Websites & Stores",
-        color: "#1A307B",
-        icon: "web",
-        projects: [
+        "id": "ui-ux-and-commerce",
+        "label": "UI/UX & Commerce",
+        "color": "#1A307B",
+        "icon": "grid",
+        "projects": [
           {
-            id: "corporate-websites",
-            title: "Corporate Websites",
-            tag: "Web",
-            metric: "6-week launch",
-            summary:
-              "Discovery-to-launch sites with SEO-ready architecture and a 30-day post-launch monitor.",
-            cover: "/content/posts/carousel-1.png",
+            "id": "shopglobal",
+            "title": "ShopGlobal",
+            "tag": "International e-commerce",
+            "metric": "Social",
+            "summary": "We paired culturally specific humour and everyday NRI moments with product discovery and a more intuitive shopping experience. The creative system includes recurring characters Nim and Nok.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/shopglobal"
           },
           {
-            id: "ecommerce-storefronts",
-            title: "E-commerce Storefronts",
-            tag: "E-com",
-            metric: "Convert",
-            summary:
-              "Storefronts designed for browse-to-buy clarity — speed, trust, and clean product storytelling.",
-            cover: "/content/posts/carousel-2.png",
-          },
-          {
-            id: "service-landing",
-            title: "Service Landing Pages",
-            tag: "Landing",
-            metric: "Lead-ready",
-            summary:
-              "High-intent pages paired with ads and SEO so every click has a clear next step.",
-            cover: "/content/posts/carousel-3.png",
-          },
-          {
-            id: "cms-systems",
-            title: "CMS-based Systems",
-            tag: "CMS",
-            metric: "Editable",
-            summary:
-              "Flexible content systems teams can update without waiting on a developer every time.",
-            cover: "/content/posts/post-2.png",
-          },
-        ],
+            "id": "fimitee",
+            "title": "Fimitee",
+            "tag": "Fashion",
+            "metric": "Reported results",
+            "summary": "We refined purchase-focused campaigns, offer communication, audiences and the website journey, using weekend intent patterns to guide optimisation.",
+            "cover": "/content/creatives/vietnam-movement.jpg",
+            "href": "/case-studies/fimitee"
+          }
+        ]
       },
       {
-        id: "web-growth",
-        label: "Web Growth & Optimisation",
-        color: "#0C1638",
-        icon: "search",
-        projects: [
+        "id": "website-planning",
+        "label": "Website Planning",
+        "color": "#0C1638",
+        "icon": "users",
+        "projects": [
           {
-            id: "seo-management",
-            title: "SEO Management",
-            tag: "SEO",
-            metric: "3–9 mo ramp",
-            summary:
-              "Technical hygiene, content architecture, and ongoing SEO that compounds with paid media.",
-            cover: "/content/ads/ad-shot-3.png",
-          },
-          {
-            id: "cro",
-            title: "Conversion Rate Optimisation",
-            tag: "CRO",
-            metric: "Lift",
-            summary:
-              "Page audits and conversion experiments that squeeze more value from existing traffic.",
-            cover: "/content/posts/carousel-4.png",
-          },
-          {
-            id: "landing-audits",
-            title: "Landing Page Audits",
-            tag: "Audit",
-            metric: "Clarity",
-            summary:
-              "Message, UX, and speed reviews that fix friction before you scale spend.",
-            cover: "/content/posts/carousel-5.png",
-          },
-        ],
+            "id": "goosefits",
+            "title": "Goosefits",
+            "tag": "Automotive",
+            "metric": "Production",
+            "summary": "We structured product information and visual storytelling around riding position, fit and accessory utility.",
+            "cover": "/content/ads/automobile.png"
+          }
+        ]
       },
-    ],
+      {
+        "id": "seo-and-editorial",
+        "label": "SEO & Editorial",
+        "color": "#243A8C",
+        "icon": "spark",
+        "projects": [
+          {
+            "id": "the-arboreal-resort",
+            "title": "The Arboreal Resort",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "We combined resort storytelling, seasonal escape campaigns, search-led content and paid-media optimisation, measuring website actions separately from actual bookings.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/the-arboreal-resort"
+          },
+          {
+            "id": "house-of-seya",
+            "title": "House of Seya",
+            "tag": "Luxury",
+            "metric": "Social",
+            "summary": "We developed feeling-first brand communication, understated editorial content and search-led storytelling around real-life jewellery habits.",
+            "cover": "/content/creatives/purple-elegance.jpg",
+            "href": "/case-studies/house-of-seya"
+          },
+          {
+            "id": "codingzen",
+            "title": "CodingZen",
+            "tag": "Education",
+            "metric": "Social",
+            "summary": "We created educational content with project-led storytelling, parent-facing hooks, multichannel publishing and search-led articles.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/codingzen"
+          },
+          {
+            "id": "deham-naturecure",
+            "title": "Deham Naturecure",
+            "tag": "Health",
+            "metric": "Social",
+            "summary": "We built nature-led storytelling and educational communication around the property, treatments, sattvic living and retreat experiences, with search-led content and enquiry-oriented campaign concepts.",
+            "cover": "/content/creatives/purple-elegance.jpg",
+            "href": "/case-studies/deham-naturecure"
+          },
+          {
+            "id": "my-notice-track",
+            "title": "My Notice Track",
+            "tag": "B2B",
+            "metric": "Brand",
+            "summary": "We developed a trust-led identity and a structured motion/content system, using clear explanations and verified source material.",
+            "cover": "/content/posts/carousel-2.png",
+            "href": "/case-studies/my-notice-track"
+          },
+          {
+            "id": "azzir-events-azee",
+            "title": "Azzir Events / Azee",
+            "tag": "Events",
+            "metric": "Social",
+            "summary": "We planned city-specific campaigns, a modern visual system, platform audits and a growth roadmap spanning discovery, SEO/ASO and app acquisition.",
+            "cover": "/content/creatives/art-design.jpg",
+            "href": "/case-studies/azzir-events-azee"
+          }
+        ]
+      }
+    ]
   },
   {
-    id: "brand",
-    label: "Brand",
-    path: "Brand",
-    icon: "brand",
-    blurb: "The foundation every campaign builds on.",
-    folders: [
+    "id": "brand",
+    "label": "Brand",
+    "path": "Brand",
+    "icon": "brand",
+    "blurb": "Create identities that are distinct, consistent and practical to use.",
+    "folders": [
       {
-        id: "identity",
-        label: "Visual Identity",
-        color: "#1A307B",
-        icon: "brand",
-        projects: [
+        "id": "identity-and-systems",
+        "label": "Identity & Systems",
+        "color": "#1A307B",
+        "icon": "grid",
+        "projects": [
           {
-            id: "brand-strategy",
-            title: "Brand Strategy",
-            tag: "Strategy",
-            metric: "Positioning",
-            summary:
-              "Audience clarity, competitive framing, and a narrative spine campaigns can scale from.",
-            cover: "/content/posts/carousel-6.png",
+            "id": "dp-white-banddhan",
+            "title": "DP White / Banddhan",
+            "tag": "Home",
+            "metric": "Brand",
+            "summary": "We developed brand marks and visual assets that translate product information into approachable consumer-facing designs.",
+            "cover": "/content/posts/carousel-1.png",
+            "href": "/case-studies/dp-white-banddhan"
           },
           {
-            id: "logo-design",
-            title: "Logo Design",
-            tag: "Identity",
-            metric: "Mark",
-            summary:
-              "Marks and lockups that hold up from favicon to outdoor — sharp, ownable, and usable.",
-            cover: "/content/reels/2.png",
+            "id": "my-notice-track",
+            "title": "My Notice Track",
+            "tag": "B2B",
+            "metric": "Brand",
+            "summary": "We developed a trust-led identity and a structured motion/content system, using clear explanations and verified source material.",
+            "cover": "/content/posts/carousel-2.png",
+            "href": "/case-studies/my-notice-track"
           },
           {
-            id: "type-colour",
-            title: "Typography & Colour Systems",
-            tag: "Systems",
-            metric: "Guidelines",
-            summary:
-              "Type hierarchies and colour psychology mapping that keep every touchpoint consistent.",
-            cover: "/content/posts/carousel-1.png",
+            "id": "the-arboreal-resort",
+            "title": "The Arboreal Resort",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "We combined resort storytelling, seasonal escape campaigns, search-led content and paid-media optimisation, measuring website actions separately from actual bookings.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/the-arboreal-resort"
           },
           {
-            id: "brand-kit",
-            title: "Complete Brand Guidelines Kit",
-            tag: "Kit",
-            metric: "Full system",
-            summary:
-              "A living brand book — voice, assets, and do/don’t rules teams can actually ship with.",
-            cover: "/content/posts/carousel-2.png",
+            "id": "revono",
+            "title": "Revono",
+            "tag": "Automotive",
+            "metric": "Brand",
+            "summary": "We explored a modern mobility mark, applications and product communication that connect technical utility with design.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/revono"
           },
-        ],
+          {
+            "id": "lumtor",
+            "title": "LÜMTOR",
+            "tag": "Automotive",
+            "metric": "Brand",
+            "summary": "We developed a light-led reveal concept in which two beams become the umlaut, with a restrained white visual environment and consistent identity.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/lumtor"
+          },
+          {
+            "id": "pride-world-city-marathon",
+            "title": "Pride World City Marathon",
+            "tag": "Sports",
+            "metric": "Brand",
+            "summary": "We explored typography, year treatment, spacing and a subtle running element while keeping the PWC mark dominant.",
+            "cover": "/content/reels/1.png"
+          }
+        ]
       },
       {
-        id: "print-csr",
-        label: "Print & CSR",
-        color: "#0C1638",
-        icon: "pen",
-        projects: [
+        "id": "brand-positioning",
+        "label": "Brand Positioning",
+        "color": "#0C1638",
+        "icon": "users",
+        "projects": [
           {
-            id: "print-offline",
-            title: "Print Media & Offline Branding",
-            tag: "Offline",
-            metric: "IRL",
-            summary:
-              "Collateral and spatial branding that extends the digital identity into the real world.",
-            cover: "/content/posts/post-2.png",
+            "id": "house-of-seya",
+            "title": "House of Seya",
+            "tag": "Luxury",
+            "metric": "Social",
+            "summary": "We developed feeling-first brand communication, understated editorial content and search-led storytelling around real-life jewellery habits.",
+            "cover": "/content/creatives/purple-elegance.jpg",
+            "href": "/case-studies/house-of-seya"
           },
           {
-            id: "csr-comms",
-            title: "CSR Communication & Impact",
-            tag: "Impact",
-            metric: "Purpose",
-            summary:
-              "Story systems for CSR and impact programs — credible, human, and shareable.",
-            cover: "/content/reels/3.png",
+            "id": "nami",
+            "title": "NAMI",
+            "tag": "Fashion",
+            "metric": "Brand",
+            "summary": "We explored a consistent professional-shoot composition for tops, dresses and pants, with product-specific styling and reusable creative direction.",
+            "cover": "/content/creatives/vietnam-movement.jpg"
           },
-        ],
+          {
+            "id": "taurus-group",
+            "title": "Taurus Group",
+            "tag": "Financial services",
+            "metric": "Social",
+            "summary": "A restrained visual system and editorial planning help deliver educational content without diluting financial nuance.",
+            "cover": "/content/ads/ad-shot-1.png",
+            "href": "/case-studies/taurus-group"
+          },
+          {
+            "id": "shopglobal",
+            "title": "ShopGlobal",
+            "tag": "International e-commerce",
+            "metric": "Social",
+            "summary": "We paired culturally specific humour and everyday NRI moments with product discovery and a more intuitive shopping experience. The creative system includes recurring characters Nim and Nok.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/shopglobal"
+          }
+        ]
       },
-    ],
+      {
+        "id": "logo-only-assignments",
+        "label": "Logo-only assignments",
+        "color": "#243A8C",
+        "icon": "spark",
+        "projects": [
+          {
+            "id": "house-of-steam",
+            "title": "House of Steam",
+            "tag": "Logo-only assignments",
+            "metric": "Logo-only assignments",
+            "summary": "Selected client project.",
+            "cover": "/content/posts/carousel-1.png"
+          },
+          {
+            "id": "pawpular",
+            "title": "Pawpular",
+            "tag": "Logo-only assignments",
+            "metric": "Logo-only assignments",
+            "summary": "Selected client project.",
+            "cover": "/content/posts/carousel-2.png"
+          },
+          {
+            "id": "cheese-quake-co",
+            "title": "Cheese Quake & Co.",
+            "tag": "Logo-only assignments",
+            "metric": "Logo-only assignments",
+            "summary": "Selected client project.",
+            "cover": "/content/posts/carousel-3.png"
+          }
+        ]
+      }
+    ]
   },
   {
-    id: "production",
-    label: "Production",
-    path: "Production",
-    icon: "camera",
-    blurb: "Photo/video production & creative direction.",
-    folders: [
+    "id": "production",
+    "label": "Production",
+    "path": "Production",
+    "icon": "camera",
+    "blurb": "Turn strategy into visual stories that feel right for the brand and platform.",
+    "folders": [
       {
-        id: "shoots",
-        label: "Photo & Video",
-        color: "#1A307B",
-        icon: "camera",
-        projects: [
+        "id": "reels-and-motion",
+        "label": "Reels & Motion",
+        "color": "#1A307B",
+        "icon": "grid",
+        "projects": [
           {
-            id: "proprise-shoots",
-            title: "Proprise — Property Shoots",
-            tag: "Real estate",
-            metric: "96.4% ad reach",
-            summary:
-              "Property photography and social presence that elevated Proprise — creative rooted in strategy.",
-            cover: "/content/ads/pune-real-estate.png",
+            "id": "shopglobal",
+            "title": "ShopGlobal",
+            "tag": "International e-commerce",
+            "metric": "Social",
+            "summary": "We paired culturally specific humour and everyday NRI moments with product discovery and a more intuitive shopping experience. The creative system includes recurring characters Nim and Nok.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/shopglobal"
           },
           {
-            id: "auto-campaign",
-            title: "Automotive Campaign Frames",
-            tag: "Automotive",
-            metric: "256K+ views",
-            summary:
-              "Campaign creative for automotive brands engineered for visibility and conversion.",
-            cover: "/content/ads/automobile.png",
+            "id": "taurus-group",
+            "title": "Taurus Group",
+            "tag": "Financial services",
+            "metric": "Social",
+            "summary": "A restrained visual system and editorial planning help deliver educational content without diluting financial nuance.",
+            "cover": "/content/ads/ad-shot-1.png",
+            "href": "/case-studies/taurus-group"
           },
           {
-            id: "creative-direction",
-            title: "Creative Direction Desk",
-            tag: "Direction",
-            metric: "On-brand",
-            summary:
-              "Shot lists, art direction, and edit notes so every frame serves the brief.",
-            cover: "/content/reels/1.png",
+            "id": "my-notice-track",
+            "title": "My Notice Track",
+            "tag": "B2B",
+            "metric": "Brand",
+            "summary": "We developed a trust-led identity and a structured motion/content system, using clear explanations and verified source material.",
+            "cover": "/content/posts/carousel-2.png",
+            "href": "/case-studies/my-notice-track"
           },
-        ],
+          {
+            "id": "deepcrafts-studio",
+            "title": "DeepCrafts Studio",
+            "tag": "Lifestyle",
+            "metric": "Production",
+            "summary": "We developed hooks and reel storytelling that follow a tattoo from idea and process to the final healed result.",
+            "cover": "/content/creatives/art-design.jpg"
+          },
+          {
+            "id": "savory-delights",
+            "title": "Savory Delights",
+            "tag": "Food",
+            "metric": "Social",
+            "summary": "We built food-led creative campaigns, local marketing ideas and founder storytelling centred on recognisable menu occasions.",
+            "cover": "/content/posts/carousel-3.png"
+          },
+          {
+            "id": "pal-love-yoga",
+            "title": "Pal Love Yoga",
+            "tag": "Health",
+            "metric": "Production",
+            "summary": "We designed a content approach around demonstration, workshops, human-led practice and relevant educational themes.",
+            "cover": "/content/creatives/honest-conversations.png"
+          },
+          {
+            "id": "bodyguard",
+            "title": "BODYGUARD",
+            "tag": "Automotive",
+            "metric": "Production",
+            "summary": "We developed a launch narrative, pre-registration campaign framework and a cinematic, near-black automotive visual direction.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/bodyguard"
+          }
+        ]
       },
       {
-        id: "results",
-        label: "Client Results",
-        color: "#0C1638",
-        icon: "spark",
-        projects: [
+        "id": "product-and-editorial",
+        "label": "Product & Editorial",
+        "color": "#0C1638",
+        "icon": "users",
+        "projects": [
           {
-            id: "views-30d",
-            title: "Views Spike — 30 Days",
-            tag: "Result",
-            metric: "256,015 views",
-            summary:
-              "A single-month content + ads push: 256,015 views with 87.7% driven by paid.",
-            cover: "/content/ads/ad-shot-1.png",
+            "id": "pearlica",
+            "title": "Pearlica",
+            "tag": "Luxury",
+            "metric": "Production",
+            "summary": "We developed jewellery visual work and image-editing direction to support product presentation.",
+            "cover": "/content/creatives/purple-elegance.jpg"
           },
           {
-            id: "accounts-reached",
-            title: "Accounts Reached",
-            tag: "Result",
-            metric: "127,345 (+134.9%)",
-            summary:
-              "Reach expansion for a client campaign — more of the right people, measured.",
-            cover: "/content/ads/ad-shot-2.png",
+            "id": "royal-crown-dubai",
+            "title": "Royal Crown Dubai",
+            "tag": "Luxury",
+            "metric": "Production",
+            "summary": "We developed a Diwali campaign creative direction for the brand.",
+            "cover": "/content/creatives/purple-elegance.jpg"
           },
           {
-            id: "followers-grown",
-            title: "Follower Growth",
-            tag: "Result",
-            metric: "55.5K",
-            summary:
-              "Community growth for a single client through consistent content and paid amplification.",
-            cover: "/content/testimonials/WhatsApp Image 2026-10-26 at 11.15.01 AM.jpeg",
+            "id": "nami",
+            "title": "NAMI",
+            "tag": "Fashion",
+            "metric": "Brand",
+            "summary": "We explored a consistent professional-shoot composition for tops, dresses and pants, with product-specific styling and reusable creative direction.",
+            "cover": "/content/creatives/vietnam-movement.jpg"
           },
           {
-            id: "proprise-impressions",
-            title: "Proprise — Impressions Lift",
-            tag: "Proprise",
-            metric: "107,021 (+11.4%)",
-            summary:
-              "Impression growth paired with 96.4% reach from ads — proof creative and media work together.",
-            cover: "/content/testimonials/WhatsApp Image 2026-10-26 at 11.15.02 AM.jpeg",
+            "id": "house-of-seya",
+            "title": "House of Seya",
+            "tag": "Luxury",
+            "metric": "Social",
+            "summary": "We developed feeling-first brand communication, understated editorial content and search-led storytelling around real-life jewellery habits.",
+            "cover": "/content/creatives/purple-elegance.jpg",
+            "href": "/case-studies/house-of-seya"
           },
-        ],
+          {
+            "id": "carnation-interio",
+            "title": "Carnation Interio",
+            "tag": "Interiors",
+            "metric": "Social",
+            "summary": "We worked on rendering-led communication and practical interior tips, combining material details and room-level design education.",
+            "cover": "/content/ads/pune-real-estate.png"
+          }
+        ]
       },
-    ],
+      {
+        "id": "property-and-founder",
+        "label": "Property & Founder",
+        "color": "#243A8C",
+        "icon": "spark",
+        "projects": [
+          {
+            "id": "proprise",
+            "title": "Proprise",
+            "tag": "Interiors",
+            "metric": "Performance",
+            "summary": "We supported property shoots, social media management and digital marketing, with campaign reporting to assess visibility.",
+            "cover": "/content/ads/pune-real-estate.png",
+            "href": "/case-studies/proprise"
+          },
+          {
+            "id": "akshhayy-kumar-real-estate",
+            "title": "Akshhayy Kumar Real Estate",
+            "tag": "Interiors",
+            "metric": "Production",
+            "summary": "We developed founder-led property communication and short-form scripts around launches and investment-oriented enquiries.",
+            "cover": "/content/ads/pune-real-estate.png"
+          },
+          {
+            "id": "savory-delights",
+            "title": "Savory Delights",
+            "tag": "Food",
+            "metric": "Social",
+            "summary": "We built food-led creative campaigns, local marketing ideas and founder storytelling centred on recognisable menu occasions.",
+            "cover": "/content/posts/carousel-3.png"
+          }
+        ]
+      },
+      {
+        "id": "print-and-events",
+        "label": "Print & Events",
+        "color": "#1E3A6E",
+        "icon": "ads",
+        "projects": [
+          {
+            "id": "goosefits",
+            "title": "Goosefits",
+            "tag": "Automotive",
+            "metric": "Production",
+            "summary": "We structured product information and visual storytelling around riding position, fit and accessory utility.",
+            "cover": "/content/ads/automobile.png"
+          },
+          {
+            "id": "dp-white-banddhan",
+            "title": "DP White / Banddhan",
+            "tag": "Home",
+            "metric": "Brand",
+            "summary": "We developed brand marks and visual assets that translate product information into approachable consumer-facing designs.",
+            "cover": "/content/posts/carousel-1.png",
+            "href": "/case-studies/dp-white-banddhan"
+          },
+          {
+            "id": "pride-world-city-marathon",
+            "title": "Pride World City Marathon",
+            "tag": "Sports",
+            "metric": "Brand",
+            "summary": "We explored typography, year treatment, spacing and a subtle running element while keeping the PWC mark dominant.",
+            "cover": "/content/reels/1.png"
+          }
+        ]
+      },
+      {
+        "id": "ugc-one-off",
+        "label": "UGC (one-off)",
+        "color": "#2A458F",
+        "icon": "search",
+        "projects": [
+          {
+            "id": "akind-beauty",
+            "title": "Akind Beauty",
+            "tag": "UGC (one-off)",
+            "metric": "UGC (one-off)",
+            "summary": "Selected client project.",
+            "cover": "/content/reels/1.png"
+          }
+        ]
+      }
+    ]
   },
   {
-    id: "industries",
-    label: "Industries",
-    path: "Industries",
-    icon: "grid",
-    blurb: "20+ trusted brands across multiple industries.",
-    folders: [
+    "id": "industries",
+    "label": "Industries",
+    "path": "Industries",
+    "icon": "grid",
+    "blurb": "Work across hospitality, automotive, education, financial services, jewellery, commerce, wellness and more.",
+    "folders": [
       {
-        id: "verticals",
-        label: "Sectors We Serve",
-        color: "#1A307B",
-        icon: "grid",
-        projects: [
+        "id": "travel-and-hospitality",
+        "label": "Travel & hospitality",
+        "color": "#1A307B",
+        "icon": "grid",
+        "projects": [
           {
-            id: "beauty",
-            title: "Beauty",
-            tag: "Industry",
-            metric: "Portfolio",
-            summary:
-              "Visual systems and social engines for beauty brands that need to look as good as they convert.",
-            cover: "/content/posts/carousel-3.png",
+            "id": "catch-a-trip",
+            "title": "Catch A Trip",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "Stelora developed a revenue-focused paid marketing approach using destination-led creatives, clear pricing, seasonal urgency and WhatsApp nurturing.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/catch-a-trip"
           },
           {
-            id: "hospitality",
-            title: "Hospitality",
-            tag: "Industry",
-            metric: "Portfolio",
-            summary:
-              "Atmosphere-led content and performance media for stays, dining, and guest journeys.",
-            cover: "/content/reels/2.png",
+            "id": "the-arboreal-resort",
+            "title": "The Arboreal Resort",
+            "tag": "Travel",
+            "metric": "Reported results",
+            "summary": "We combined resort storytelling, seasonal escape campaigns, search-led content and paid-media optimisation, measuring website actions separately from actual bookings.",
+            "cover": "/content/creatives/kenya-unexpected.jpg",
+            "href": "/case-studies/the-arboreal-resort"
           },
           {
-            id: "interiors-travel",
-            title: "Interiors & Travel",
-            tag: "Industry",
-            metric: "Portfolio",
-            summary:
-              "Space and destination storytelling — stills, reels, and ads that sell the experience.",
-            cover: "/content/posts/carousel-4.png",
-          },
-          {
-            id: "auto-re",
-            title: "Automotive & Real Estate",
-            tag: "Industry",
-            metric: "20+ brands",
-            summary:
-              "From showroom floors to property tours — campaigns built for high-consideration decisions.",
-            cover: "/content/ads/pune-real-estate.png",
-          },
-        ],
+            "id": "amaraa-journeyys",
+            "title": "Amaraa Journeyys",
+            "tag": "Travel",
+            "metric": "Social",
+            "summary": "We developed editorial LinkedIn content and visual directions inspired by travel memories and experiences.",
+            "cover": "/content/creatives/kenya-unexpected.jpg"
+          }
+        ]
       },
-    ],
-  },
+      {
+        "id": "fashion-and-e-commerce",
+        "label": "Fashion & e-commerce",
+        "color": "#0C1638",
+        "icon": "users",
+        "projects": [
+          {
+            "id": "fimitee",
+            "title": "Fimitee",
+            "tag": "Fashion",
+            "metric": "Reported results",
+            "summary": "We refined purchase-focused campaigns, offer communication, audiences and the website journey, using weekend intent patterns to guide optimisation.",
+            "cover": "/content/creatives/vietnam-movement.jpg",
+            "href": "/case-studies/fimitee"
+          },
+          {
+            "id": "label-pearl-lotus",
+            "title": "Label Pearl & Lotus",
+            "tag": "Fashion",
+            "metric": "Social",
+            "summary": "We developed approachable style concepts and editorial carousel ideas that highlight comfort and versatility.",
+            "cover": "/content/creatives/purple-elegance.jpg"
+          },
+          {
+            "id": "nami",
+            "title": "NAMI",
+            "tag": "Fashion",
+            "metric": "Brand",
+            "summary": "We explored a consistent professional-shoot composition for tops, dresses and pants, with product-specific styling and reusable creative direction.",
+            "cover": "/content/creatives/vietnam-movement.jpg"
+          }
+        ]
+      },
+      {
+        "id": "health-and-wellness",
+        "label": "Health & wellness",
+        "color": "#243A8C",
+        "icon": "spark",
+        "projects": [
+          {
+            "id": "deham-naturecure",
+            "title": "Deham Naturecure",
+            "tag": "Health",
+            "metric": "Social",
+            "summary": "We built nature-led storytelling and educational communication around the property, treatments, sattvic living and retreat experiences, with search-led content and enquiry-oriented campaign concepts.",
+            "cover": "/content/creatives/purple-elegance.jpg",
+            "href": "/case-studies/deham-naturecure"
+          },
+          {
+            "id": "pal-love-yoga",
+            "title": "Pal Love Yoga",
+            "tag": "Health",
+            "metric": "Production",
+            "summary": "We designed a content approach around demonstration, workshops, human-led practice and relevant educational themes.",
+            "cover": "/content/creatives/honest-conversations.png"
+          },
+          {
+            "id": "digestaveda",
+            "title": "Digestaveda",
+            "tag": "Health",
+            "metric": "Social",
+            "summary": "We worked on wellness content and seasonal creative communication.",
+            "cover": "/content/creatives/honest-conversations.png"
+          }
+        ]
+      },
+      {
+        "id": "international-e-commerce",
+        "label": "International e-commerce",
+        "color": "#1E3A6E",
+        "icon": "ads",
+        "projects": [
+          {
+            "id": "shopglobal",
+            "title": "ShopGlobal",
+            "tag": "International e-commerce",
+            "metric": "Social",
+            "summary": "We paired culturally specific humour and everyday NRI moments with product discovery and a more intuitive shopping experience. The creative system includes recurring characters Nim and Nok.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/shopglobal"
+          }
+        ]
+      },
+      {
+        "id": "financial-services",
+        "label": "Financial services",
+        "color": "#2A458F",
+        "icon": "search",
+        "projects": [
+          {
+            "id": "taurus-group",
+            "title": "Taurus Group",
+            "tag": "Financial services",
+            "metric": "Social",
+            "summary": "A restrained visual system and editorial planning help deliver educational content without diluting financial nuance.",
+            "cover": "/content/ads/ad-shot-1.png",
+            "href": "/case-studies/taurus-group"
+          }
+        ]
+      },
+      {
+        "id": "automotive-and-mobility",
+        "label": "Automotive & mobility",
+        "color": "#15285F",
+        "icon": "pen",
+        "projects": [
+          {
+            "id": "exaltride",
+            "title": "ExaltRide",
+            "tag": "Automotive",
+            "metric": "Performance",
+            "summary": "We structured a product-led growth roadmap, creative testing and conversion-oriented product communication, then developed campaigns for hero products and sub-brands.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/exaltride"
+          },
+          {
+            "id": "lumtor",
+            "title": "LÜMTOR",
+            "tag": "Automotive",
+            "metric": "Brand",
+            "summary": "We developed a light-led reveal concept in which two beams become the umlaut, with a restrained white visual environment and consistent identity.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/lumtor"
+          },
+          {
+            "id": "bodyguard",
+            "title": "BODYGUARD",
+            "tag": "Automotive",
+            "metric": "Production",
+            "summary": "We developed a launch narrative, pre-registration campaign framework and a cinematic, near-black automotive visual direction.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/bodyguard"
+          },
+          {
+            "id": "goosefits",
+            "title": "Goosefits",
+            "tag": "Automotive",
+            "metric": "Production",
+            "summary": "We structured product information and visual storytelling around riding position, fit and accessory utility.",
+            "cover": "/content/ads/automobile.png"
+          },
+          {
+            "id": "moto-fusion",
+            "title": "Moto Fusion",
+            "tag": "Automotive",
+            "metric": "Production",
+            "summary": "Stelora has this brand in its historical client roster. The original execution scope should be matched to the archive.",
+            "cover": "/content/ads/automobile.png"
+          },
+          {
+            "id": "revono",
+            "title": "Revono",
+            "tag": "Automotive",
+            "metric": "Brand",
+            "summary": "We explored a modern mobility mark, applications and product communication that connect technical utility with design.",
+            "cover": "/content/ads/automobile.png",
+            "href": "/case-studies/revono"
+          }
+        ]
+      },
+      {
+        "id": "luxury-and-jewellery",
+        "label": "Luxury & jewellery",
+        "color": "#1A307B",
+        "icon": "camera",
+        "projects": [
+          {
+            "id": "house-of-seya",
+            "title": "House of Seya",
+            "tag": "Luxury",
+            "metric": "Social",
+            "summary": "We developed feeling-first brand communication, understated editorial content and search-led storytelling around real-life jewellery habits.",
+            "cover": "/content/creatives/purple-elegance.jpg",
+            "href": "/case-studies/house-of-seya"
+          },
+          {
+            "id": "pearlica",
+            "title": "Pearlica",
+            "tag": "Luxury",
+            "metric": "Production",
+            "summary": "We developed jewellery visual work and image-editing direction to support product presentation.",
+            "cover": "/content/creatives/purple-elegance.jpg"
+          },
+          {
+            "id": "royal-crown-dubai",
+            "title": "Royal Crown Dubai",
+            "tag": "Luxury",
+            "metric": "Production",
+            "summary": "We developed a Diwali campaign creative direction for the brand.",
+            "cover": "/content/creatives/purple-elegance.jpg"
+          }
+        ]
+      },
+      {
+        "id": "education-and-technology",
+        "label": "Education & technology",
+        "color": "#0C1638",
+        "icon": "layers",
+        "projects": [
+          {
+            "id": "codingzen",
+            "title": "CodingZen",
+            "tag": "Education",
+            "metric": "Social",
+            "summary": "We created educational content with project-led storytelling, parent-facing hooks, multichannel publishing and search-led articles.",
+            "cover": "/content/creatives/codingzen.jpg",
+            "href": "/case-studies/codingzen"
+          }
+        ]
+      },
+      {
+        "id": "b2b-and-compliance",
+        "label": "B2B & compliance",
+        "color": "#243A8C",
+        "icon": "grid",
+        "projects": [
+          {
+            "id": "my-notice-track",
+            "title": "My Notice Track",
+            "tag": "B2B",
+            "metric": "Brand",
+            "summary": "We developed a trust-led identity and a structured motion/content system, using clear explanations and verified source material.",
+            "cover": "/content/posts/carousel-2.png",
+            "href": "/case-studies/my-notice-track"
+          }
+        ]
+      },
+      {
+        "id": "events-and-technology",
+        "label": "Events & technology",
+        "color": "#1E3A6E",
+        "icon": "users",
+        "projects": [
+          {
+            "id": "azzir-events-azee",
+            "title": "Azzir Events / Azee",
+            "tag": "Events",
+            "metric": "Social",
+            "summary": "We planned city-specific campaigns, a modern visual system, platform audits and a growth roadmap spanning discovery, SEO/ASO and app acquisition.",
+            "cover": "/content/creatives/art-design.jpg",
+            "href": "/case-studies/azzir-events-azee"
+          }
+        ]
+      },
+      {
+        "id": "food-and-beverage",
+        "label": "Food & beverage",
+        "color": "#2A458F",
+        "icon": "spark",
+        "projects": [
+          {
+            "id": "savory-delights",
+            "title": "Savory Delights",
+            "tag": "Food",
+            "metric": "Social",
+            "summary": "We built food-led creative campaigns, local marketing ideas and founder storytelling centred on recognisable menu occasions.",
+            "cover": "/content/posts/carousel-3.png"
+          },
+          {
+            "id": "brownie-cottage",
+            "title": "Brownie Cottage",
+            "tag": "Food",
+            "metric": "Social",
+            "summary": "The current website already includes the Brownie Cottage logo; detailed project scope is not available in the recovered records.",
+            "cover": "/content/posts/carousel-4.png"
+          }
+        ]
+      },
+      {
+        "id": "interiors-and-real-estate",
+        "label": "Interiors & real estate",
+        "color": "#15285F",
+        "icon": "ads",
+        "projects": [
+          {
+            "id": "carnation-interio",
+            "title": "Carnation Interio",
+            "tag": "Interiors",
+            "metric": "Social",
+            "summary": "We worked on rendering-led communication and practical interior tips, combining material details and room-level design education.",
+            "cover": "/content/ads/pune-real-estate.png"
+          },
+          {
+            "id": "proprise",
+            "title": "Proprise",
+            "tag": "Interiors",
+            "metric": "Performance",
+            "summary": "We supported property shoots, social media management and digital marketing, with campaign reporting to assess visibility.",
+            "cover": "/content/ads/pune-real-estate.png",
+            "href": "/case-studies/proprise"
+          },
+          {
+            "id": "between-the-walls",
+            "title": "Between The Walls",
+            "tag": "Interiors",
+            "metric": "Social",
+            "summary": "Stelora has this brand in its historical client roster. Detailed execution scope is not yet recovered.",
+            "cover": "/content/ads/pune-real-estate.png"
+          },
+          {
+            "id": "akshhayy-kumar-real-estate",
+            "title": "Akshhayy Kumar Real Estate",
+            "tag": "Interiors",
+            "metric": "Production",
+            "summary": "We developed founder-led property communication and short-form scripts around launches and investment-oriented enquiries.",
+            "cover": "/content/ads/pune-real-estate.png"
+          }
+        ]
+      },
+      {
+        "id": "lifestyle-and-personal-care",
+        "label": "Lifestyle & personal care",
+        "color": "#1A307B",
+        "icon": "search",
+        "projects": [
+          {
+            "id": "deepcrafts-studio",
+            "title": "DeepCrafts Studio",
+            "tag": "Lifestyle",
+            "metric": "Production",
+            "summary": "We developed hooks and reel storytelling that follow a tattoo from idea and process to the final healed result.",
+            "cover": "/content/creatives/art-design.jpg"
+          },
+          {
+            "id": "bedazzled-by-sana-pathan",
+            "title": "Bedazzled by Sana Pathan",
+            "tag": "Lifestyle",
+            "metric": "Social",
+            "summary": "We developed appointment-focused beauty campaign communication.",
+            "cover": "/content/reels/2.png"
+          }
+        ]
+      },
+      {
+        "id": "sports-and-events",
+        "label": "Sports & events",
+        "color": "#0C1638",
+        "icon": "pen",
+        "projects": [
+          {
+            "id": "pride-world-city-marathon",
+            "title": "Pride World City Marathon",
+            "tag": "Sports",
+            "metric": "Brand",
+            "summary": "We explored typography, year treatment, spacing and a subtle running element while keeping the PWC mark dominant.",
+            "cover": "/content/reels/1.png"
+          }
+        ]
+      },
+      {
+        "id": "home-and-consumer-products",
+        "label": "Home & consumer products",
+        "color": "#243A8C",
+        "icon": "camera",
+        "projects": [
+          {
+            "id": "dp-white-banddhan",
+            "title": "DP White / Banddhan",
+            "tag": "Home",
+            "metric": "Brand",
+            "summary": "We developed brand marks and visual assets that translate product information into approachable consumer-facing designs.",
+            "cover": "/content/posts/carousel-1.png",
+            "href": "/case-studies/dp-white-banddhan"
+          }
+        ]
+      },
+      {
+        "id": "creator-and-personal-brand",
+        "label": "Creator & personal brand",
+        "color": "#1E3A6E",
+        "icon": "layers",
+        "projects": [
+          {
+            "id": "puneri-pratik",
+            "title": "Puneri Pratik",
+            "tag": "Creator",
+            "metric": "Social",
+            "summary": "The historical Stelora portfolio records creator performance figures; exact engagement scope and time window need original records.",
+            "cover": "/content/reels/3.png"
+          }
+        ]
+      }
+    ]
+  }
 ];
 
 export function getDomain(id) {

@@ -5,13 +5,13 @@ export const PACKAGE_HERO = {
   titleBefore: "Growth Plans Built for",
   titleAccent: "Your Brand.",
   body:
-    "Flexible, result-driven packages for brands at every stage — from first presence to full-funnel growth.",
+    "No two brands need exactly the same mix of services. We offer focused projects and integrated growth partnerships, with deliverables, production needs, media budgets and reporting agreed in advance.",
   pillars: [
-    { id: "strategy", label: "Strategy Led", icon: "bolt" },
-    { id: "performance", label: "Performance Focused", icon: "chart" },
-    { id: "scale", label: "Scalable & Flexible", icon: "layers" },
+    { id: "strategy", label: "Content & Creative", icon: "bolt" },
+    { id: "performance", label: "Performance & Conversion", icon: "chart" },
+    { id: "scale", label: "Integrated Growth", icon: "layers" },
   ],
-  folderTabs: ["SMM", "Web Development", "Performance Marketing", "Branding & Design"],
+  folderTabs: ["Content & Creative", "Performance", "Integrated Growth", "Brand & Launch"],
 };
 
 export const PACKAGE_QUIZ = [
@@ -70,57 +70,56 @@ export const PACKAGE_QUIZ = [
 export const PACKAGE_PLANS = [
   {
     id: "forme-start",
-    name: "Forme Start",
+    name: "Content & Creative",
     price: 45000,
-    priceLabel: "₹45,000",
-    period: "/ month",
+    priceLabel: "Scoped",
+    period: " proposal",
     featured: false,
     goals: ["presence"],
     budgetMin: 10000,
     budgetMax: 50000,
     features: [
-      "Content Strategy",
-      "12–15 Social Media Posts",
-      "Profile Optimisation",
-      "Monthly Performance Report",
+      "Consistent content system",
+      "Platform-ready creative",
+      "Clear editorial direction",
+      "Monthly performance report",
     ],
   },
   {
     id: "signature",
-    name: "Signature",
+    name: "Performance & Conversion",
     price: 55000,
-    priceLabel: "₹55,000",
-    period: "/ month",
+    priceLabel: "Scoped",
+    period: " proposal",
     featured: true,
     badge: "Most Popular",
     goals: ["presence", "leads", "sales"],
     budgetMin: 45000,
     budgetMax: 70000,
     features: [
-      "Everything in Forme Start",
-      "Reels (4–6 / month)",
-      "Paid Ad Management",
-      "Lead Gen Setup",
-      "Bi-Weekly Review",
+      "Campaign testing & optimisation",
+      "Acquisition efficiency focus",
+      "Measurement of actions that matter",
+      "Advertising spend separate from fees",
+      "Bi-weekly review",
     ],
   },
   {
     id: "full-circle",
-    name: "Full Circle",
+    name: "Integrated Growth",
     price: 65000,
-    priceLabel: "₹65,000",
-    period: "/ month",
+    priceLabel: "Scoped",
+    period: " proposal",
     featured: false,
     goals: ["leads", "sales", "full"],
     budgetMin: 55000,
     budgetMax: 100000,
     features: [
-      "Everything in Signature",
-      "Professional Shoots",
-      "Campaigns & Funnel Setup",
-      "Website Support",
-      "Growth Strategy",
-      "Priority Support",
+      "Strategy + content + paid media",
+      "Digital experience support",
+      "Brand and launch projects by scope",
+      "Connected reporting",
+      "Priority support",
     ],
   },
 ];
@@ -158,46 +157,50 @@ export const PACKAGE_ADDONS = [
 
 export const PACKAGE_COMPARE = {
   columns: [
-    { id: "forme-start", label: "Forme Start" },
-    { id: "signature", label: "Signature", highlight: true },
-    { id: "full-circle", label: "Full Circle" },
+    { id: "forme-start", label: "Content & Creative" },
+    { id: "signature", label: "Performance & Conversion", highlight: true },
+    { id: "full-circle", label: "Integrated Growth" },
   ],
   rows: [
-    { feature: "Content Strategy", values: { "forme-start": true, signature: true, "full-circle": true } },
+    { feature: "Content system & editorial", values: { "forme-start": true, signature: true, "full-circle": true } },
     {
-      feature: "Social Media Posts",
+      feature: "Platform-ready creative",
       values: {
-        "forme-start": "12–15",
-        signature: "15–20",
-        "full-circle": "20–25",
+        "forme-start": "Core",
+        signature: "Expanded",
+        "full-circle": "Full mix",
       },
     },
     {
-      feature: "Reels",
-      values: { "forme-start": "—", signature: "4–6", "full-circle": "6–8" },
-    },
-    {
-      feature: "Paid Ad Management",
+      feature: "Paid media management",
       values: { "forme-start": false, signature: true, "full-circle": true },
     },
     {
-      feature: "Lead Gen Setup",
+      feature: "Acquisition & conversion focus",
       values: { "forme-start": false, signature: true, "full-circle": true },
     },
     {
-      feature: "Professional Shoots",
+      feature: "Digital experience support",
       values: { "forme-start": false, signature: false, "full-circle": true },
     },
     {
-      feature: "Website Support",
-      values: { "forme-start": false, signature: false, "full-circle": true },
+      feature: "Brand / launch projects",
+      values: { "forme-start": "Add-on", signature: "Add-on", "full-circle": "In scope" },
+    },
+    {
+      feature: "Media spend",
+      values: {
+        "forme-start": "N/A",
+        signature: "Separate",
+        "full-circle": "Separate",
+      },
     },
     {
       feature: "Reporting",
       values: {
         "forme-start": "Monthly",
         signature: "Bi-weekly",
-        "full-circle": "Weekly",
+        "full-circle": "Scoped cadence",
       },
     },
   ],
@@ -206,26 +209,53 @@ export const PACKAGE_COMPARE = {
 export const PACKAGE_STEPS = [
   {
     n: "01",
-    title: "Understand Your Goals",
-    body: "We map your brand stage, audience, and growth targets.",
+    title: "Understand",
+    body: "Business, audience, category, goals and constraints.",
     icon: "target",
   },
   {
     n: "02",
-    title: "Recommend the Right Plan",
-    body: "A package matched to budget, channel mix, and pace.",
+    title: "Design",
+    body: "Positioning, messaging, visual direction and channel plan.",
     icon: "layers",
   },
   {
     n: "03",
-    title: "Onboard & Execute",
-    body: "Content, ads, and production kick off with clear owners.",
+    title: "Execute",
+    body: "Produce the agreed content, campaigns and experiences.",
     icon: "clapper",
   },
   {
     n: "04",
-    title: "Measure & Grow",
-    body: "We review, optimise, and scale what is working.",
+    title: "Learn",
+    body: "Review evidence, resolve gaps and refine the next cycle.",
     icon: "chart",
+  },
+];
+
+export const PACKAGE_FAQ = [
+  {
+    q: "Do you work outside Pune?",
+    a: "Yes. Stelora works with brands across India and on international-facing digital projects.",
+  },
+  {
+    q: "Can I hire Stelora for just one project?",
+    a: "Yes. Logo, production, campaign and web projects can be scoped separately.",
+  },
+  {
+    q: "Is advertising spend included?",
+    a: "Media spend and agency fees are generally separated and clarified in the proposal.",
+  },
+  {
+    q: "Do you guarantee sales or ROAS?",
+    a: "No. Results depend on the business, product, market, creative, budget, tracking and sales process. We define what to measure and optimise against agreed goals.",
+  },
+  {
+    q: "How do you report performance?",
+    a: "Reporting is scoped to the engagement, with clear definitions and measurement periods.",
+  },
+  {
+    q: "Can we see work relevant to our industry?",
+    a: "Yes. Explore the project directory and selected case studies.",
   },
 ];

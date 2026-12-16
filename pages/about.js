@@ -4,14 +4,11 @@ import AboutStudioBento from "@/components/AboutStudioBento";
 import AboutProcessCTA from "@/components/AboutProcessCTA";
 import TeamSolarSystem from "@/components/TeamSolarSystem";
 import AboutStory from "@/components/AboutStory";
+import { SEO } from "@/data/siteContent";
 
 export default function AboutPage() {
   return (
-    <PageShell
-      bare
-      title="About us"
-      description="Meet Divya Chauhan and the Stelora Media team — creativity, strategy, and impact from Pune."
-    >
+    <PageShell bare title={SEO.about.title} description={SEO.about.description}>
       <AboutHero />
       <AboutStudioBento />
       <TeamSolarSystem />

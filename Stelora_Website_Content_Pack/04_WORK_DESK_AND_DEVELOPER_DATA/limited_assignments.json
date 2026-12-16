@@ -1,0 +1,79 @@
+[
+  {
+    "name": "House of Steam",
+    "slug": "house-of-steam",
+    "scope": "Logo-only",
+    "note": "Logo design only; obtain final approved export and brand spelling.",
+    "publish": false
+  },
+  {
+    "name": "Pawpular",
+    "slug": "pawpular",
+    "scope": "Logo-only",
+    "note": "User confirmed only logo work. Do not use old brand-board language to imply packaging, full identity or social delivery.",
+    "publish": false
+  },
+  {
+    "name": "Cheese Quake & Co.",
+    "slug": "cheese-quake-co",
+    "scope": "Logo-only",
+    "note": "Primary mark and wordmark variations in archived portfolio. Verify spelling (logo reads Cheese Quakes & Co.).",
+    "publish": false
+  },
+  {
+    "name": "Akind Beauty",
+    "slug": "akind-beauty",
+    "scope": "One-off UGC shoot",
+    "note": "One UGC shoot only. Show approved video stills or short reel, not ongoing social/performance management.",
+    "publish": false
+  },
+  {
+    "name": "Bridal Bliss",
+    "slug": "bridal-bliss",
+    "scope": "Limited / hold",
+    "note": "User called out this name separately; exact permitted scope not confirmed.",
+    "publish": false
+  },
+  {
+    "name": "Vrindavan Retreats",
+    "slug": "vrindavan-retreats",
+    "scope": "Limited / hold",
+    "note": "User called out this name separately; exact permitted scope not confirmed.",
+    "publish": false
+  },
+  {
+    "name": "MegaAudio",
+    "slug": "megaaudio",
+    "scope": "Limited / hold",
+    "note": "User called out this name separately; do not treat it as full-service portfolio engagement.",
+    "publish": false
+  },
+  {
+    "name": "Concentric Fitness",
+    "slug": "concentric-fitness",
+    "scope": "Limited / hold",
+    "note": "User called out this name separately; exact permitted scope not confirmed.",
+    "publish": false
+  },
+  {
+    "name": "Abhinav Acasa Homes",
+    "slug": "abhinav-acasa-homes",
+    "scope": "Limited / hold",
+    "note": "User called out this name separately; confirm display spelling and scope.",
+    "publish": false
+  },
+  {
+    "name": "MR / Emaar Forest Grove",
+    "slug": "mr-emaar-forest-grove",
+    "scope": "Limited / hold",
+    "note": "User called out MR Forest Grove; earlier roster used Emaar Forest Grove. Confirm exact brand and scope.",
+    "publish": false
+  },
+  {
+    "name": "Risali by Bhavna Kapoor",
+    "slug": "risali-by-bhavna-kapoor",
+    "scope": "Omit by default",
+    "note": "User said Risali may be skipped. Keep out of public navigation unless requested.",
+    "publish": false
+  }
+]

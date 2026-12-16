@@ -101,17 +101,17 @@ export default function PerformanceWall() {
       <div className="perf-wall__copy">
         <SectionSticker center>Performance</SectionSticker>
         <h2 id="perf-wall-heading" className="perf-wall__title stelora-heading stelora-heading--lg">
-          Transform your vision into reality
+          Creative that works. Strategy you can measure.
         </h2>
         <p className="perf-wall__sub stelora-lede stelora-lede--center">
-          Bring your creative ideas to life with powerful tools. No experience required, just
-          imagination.
+          We look beyond clicks and impressions to understand the actions that matter to a
+          business — content, creative testing, paid media and reporting working together.
         </p>
       </div>
 
       <div className="perf-wall__cta">
-        <Link href="/packages" className="btn-pill btn-pill-primary px-6 py-2.5 text-[0.65rem]">
-          <span>Get started</span>
+        <Link href="/case-studies" className="btn-pill btn-pill-primary px-6 py-2.5 text-[0.65rem]">
+          <span>Explore the case studies</span>
           <span aria-hidden>→</span>
         </Link>
       </div>

@@ -13,7 +13,9 @@ export default function BrandTrustStrip() {
       <div className="brand-trust__inner">
         <div className="brand-trust__head">
           <SectionSticker center>Portfolio</SectionSticker>
-          <h2 className="brand-trust__title stelora-heading stelora-heading--lg">Brands that trust us</h2>
+          <h2 className="brand-trust__title stelora-heading stelora-heading--lg">
+            Brands we’ve worked with
+          </h2>
         </div>
 
         <div className="brand-trust__viewport">
@@ -38,13 +40,11 @@ export default function BrandTrustStrip() {
         </div>
 
         <div className="brand-trust__meta">
-          <p className="brand-trust__meta-item">
-            <strong>20+</strong> trusted brands
-          </p>
+          <p className="brand-trust__meta-item">Emerging to established brands</p>
           <span className="brand-trust__meta-dot" aria-hidden />
-          <p className="brand-trust__meta-item">Across multiple industries</p>
+          <p className="brand-trust__meta-item">Across industries and markets</p>
           <span className="brand-trust__meta-dot" aria-hidden />
-          <p className="brand-trust__meta-item">Real brands. Real growth. Together.</p>
+          <p className="brand-trust__meta-item">Pune · Pan-India · International-facing</p>
         </div>
       </div>
     </section>

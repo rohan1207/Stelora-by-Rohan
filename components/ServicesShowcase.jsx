@@ -32,7 +32,7 @@ export default function ServicesShowcase() {
             <div>
               <SectionSticker>Capabilities</SectionSticker>
               <h2 id="services-showcase-heading" className="services-showcase__title stelora-heading stelora-heading--lg">
-                What we build <em>with you</em>
+                Modular practices for <em>what your brand needs next</em>
               </h2>
             </div>
             <div className="services-showcase__cta-row">
@@ -40,7 +40,7 @@ export default function ServicesShowcase() {
                 <span>Packages</span>
               </Link>
               <Link href="/contact" className="btn-pill btn-pill-primary px-5 py-2.5 text-[0.62rem]">
-                <span>Contact</span>
+                <span>Discuss your requirements</span>
                 <span aria-hidden>↗</span>
               </Link>
             </div>

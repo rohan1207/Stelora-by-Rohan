@@ -119,8 +119,8 @@ function FolderGlyph({ color, icon }) {
 }
 
 function ProjectCard({ project }) {
-  return (
-    <article className="finder-card group">
+  const inner = (
+    <>
       <div className="finder-card__media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={project.cover} alt="" />
@@ -139,8 +139,18 @@ function ProjectCard({ project }) {
           {project.summary}
         </p>
       </div>
-    </article>
+    </>
   );
+
+  if (project.href) {
+    return (
+      <a href={project.href} className="finder-card group block no-underline">
+        {inner}
+      </a>
+    );
+  }
+
+  return <article className="finder-card group">{inner}</article>;
 }
 
 const PROJECTS_PER_ROW = 4;
@@ -210,7 +220,8 @@ export default function FinderDesk() {
             Explore what <em>we build</em>
           </h2>
           <p className="stelora-lede stelora-lede--center mx-auto max-w-xl">
-            Real Stelora services and results — open a domain, then a folder, to browse the work.
+            Open a practice to discover the brands, campaigns and digital experiences behind our
+            work.
           </p>
         </div>
 

@@ -14,6 +14,7 @@ import "@/components/Lanyard.css";
 import "@/components/MusicCard.css";
 import "@/components/PaperCrumple.css";
 import "@/components/PressPrint.css";
+import "@/components/InstrumentDial.css";
 import "@/components/IdCardDragHint.css";
 import "@/components/TicketTearHint.css";
 import "@/components/FinderDesk.css";

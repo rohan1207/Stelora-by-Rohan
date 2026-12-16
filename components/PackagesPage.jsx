@@ -5,6 +5,7 @@ import SectionSticker from "@/components/SectionSticker";
 import {
   PACKAGE_ADDONS,
   PACKAGE_COMPARE,
+  PACKAGE_FAQ,
   PACKAGE_HERO,
   PACKAGE_PLANS,
   PACKAGE_QUIZ,
@@ -145,6 +146,80 @@ function scorePlan(answers) {
   return Object.entries(scores)
     .map(([id, score]) => ({ id, score }))
     .sort((a, b) => b.score - a.score);
+}
+
+function FaqSection() {
+  const [openId, setOpenId] = useState(PACKAGE_FAQ[0]?.q ?? null);
+
+  return (
+    <section className="pkg-faq" aria-labelledby="pkg-faq-heading">
+      <div className="pkg-faq__inner">
+        <div className="pkg-section-head stelora-section-head stelora-section-head--center">
+          <SectionSticker center>FAQ</SectionSticker>
+          <h2 id="pkg-faq-heading" className="stelora-heading stelora-heading--lg">
+            Frequently asked questions
+          </h2>
+          <p className="stelora-lede stelora-lede--center">
+            Straight answers on scope, spend, reporting and how we work with brands.
+          </p>
+        </div>
+
+        <div className="pkg-faq__list">
+          {PACKAGE_FAQ.map((item, index) => {
+            const open = openId === item.q;
+            const panelId = `pkg-faq-panel-${index}`;
+            const buttonId = `pkg-faq-btn-${index}`;
+
+            return (
+              <div key={item.q} className={`pkg-faq__item${open ? " is-open" : ""}`}>
+                <h3 className="pkg-faq__q">
+                  <button
+                    id={buttonId}
+                    type="button"
+                    className="pkg-faq__trigger"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setOpenId(open ? null : item.q)}
+                  >
+                    <span className="pkg-faq__index" aria-hidden>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="pkg-faq__question">{item.q}</span>
+                    <span className="pkg-faq__icon" aria-hidden>
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                        <path
+                          d="M12 5v14M5 12h14"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {open ? (
+                    <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className="pkg-faq__panel"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <p className="pkg-faq__answer">{item.a}</p>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 /**
@@ -504,6 +579,8 @@ export default function PackagesPageView() {
         </div>
       </section>
 
+      <FaqSection />
+
       <section className="pkg-cta" aria-labelledby="pkg-cta-heading">
         <div className="pkg-cta__frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -517,16 +594,16 @@ export default function PackagesPageView() {
             <div className="pkg-cta__left">
               <SectionSticker onDark>Ready?</SectionSticker>
               <h2 id="pkg-cta-heading" className="stelora-heading stelora-heading--lg" style={{ color: "#fff8ef" }}>
-                Let’s build your growth plan.
+                Request a tailored proposal.
               </h2>
             </div>
             <div className="pkg-cta__right">
               <p>
-                Book a free strategy call and we’ll lock the package that fits your goals, channels,
-                and monthly budget.
+                Tell us about your brand, what you are looking to build and your current challenge.
+                We’ll scope deliverables, production needs, media budgets and reporting together.
               </p>
               <Link href="/contact" className="pkg-cta__btn">
-                <span>Book a Strategy Call</span>
+                <span>Request a tailored proposal</span>
                 <span aria-hidden>↗</span>
               </Link>
             </div>

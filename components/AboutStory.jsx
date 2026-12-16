@@ -1,6 +1,14 @@
 import Link from "next/link";
 import SectionSticker from "@/components/SectionSticker";
-import { FOUNDER, PROCESS, SITE, STATS, WHO_WE_ARE } from "@/data/siteContent";
+import {
+  ABOUT_BODY,
+  ABOUT_HEADLINE,
+  FOUNDER,
+  PROCESS,
+  SITE,
+  STATS,
+  WHO_WE_ARE,
+} from "@/data/siteContent";
 
 const COLLAGE = [
   {
@@ -93,9 +101,10 @@ export default function AboutStory() {
           <div className="about-story__who-copy">
             <SectionSticker>Who We Are</SectionSticker>
             <h2 className="about-story__heading stelora-heading stelora-heading--xl">
-              Built for brands that want more than visibility.
+              {ABOUT_HEADLINE}
             </h2>
             <p className="about-story__lede stelora-lede">{WHO_WE_ARE}</p>
+            <p className="about-story__lede about-story__lede--soft stelora-lede">{ABOUT_BODY}</p>
           </div>
 
           <div className="about-story__collage" aria-hidden>
@@ -160,7 +169,7 @@ export default function AboutStory() {
           <div className="about-story__work-head">
             <SectionSticker>How We Work</SectionSticker>
             <h2 className="about-story__heading about-story__heading--wide stelora-heading stelora-heading--xl">
-              A clear process for measurable growth.
+              How we work — understand, design, execute, learn.
             </h2>
           </div>
 

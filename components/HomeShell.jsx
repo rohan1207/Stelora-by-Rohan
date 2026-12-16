@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrandTrustStrip from "@/components/BrandTrustStrip";
 import PressPrint from "@/components/PressPrint";
+import InstrumentDialSection from "@/components/InstrumentDial";
 import BounceBack from "@/components/BounceBack";
 import FinderDesk from "@/components/FinderDesk";
 // import CaptureDome from "@/components/CaptureDome";
@@ -15,11 +16,11 @@ import PerformanceWall from "@/components/PerformanceWall";
 import Footer from "@/components/Footer";
 import IntroLanding from "@/components/IntroLanding";
 import { INTRO_SESSION_KEY, warmLanyardPipeline } from "@/lib/lanyardWarm";
-import { SITE } from "@/data/siteContent";
+import { SEO, SITE } from "@/data/siteContent";
 
 const SITE_URL = SITE.url;
-const TITLE = `${SITE.name} | Performance Marketing, Social & Web`;
-const DESCRIPTION = SITE.description;
+const TITLE = SEO.home.title;
+const DESCRIPTION = SEO.home.description;
 
 /**
  * Full site with optional 6s intro overlay.
@@ -119,6 +120,7 @@ export default function HomeShell() {
         <Hero />
         <BrandTrustStrip />
         <PressPrint />
+        <InstrumentDialSection />
         <BrandFocus />
         <PerformanceWall />
         <FinderDesk />

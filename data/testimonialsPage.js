@@ -14,26 +14,26 @@ export const TESTIMONIALS_HERO = {
 export const TESTIMONIALS_STATS = [
   {
     id: "brands",
-    value: "20+",
-    label: "Brands onboarded",
+    value: "Multi",
+    label: "Industries served",
     icon: "layers",
   },
   {
     id: "views",
-    value: "256K+",
-    label: "Views in a single campaign",
+    value: "One",
+    label: "Connected creative & growth team",
     icon: "play",
   },
   {
     id: "reach",
-    value: "96.4%",
-    label: "Reach from top campaigns",
+    value: "Evidence",
+    label: "Reporting scoped to the engagement",
     icon: "chart",
   },
   {
     id: "followers",
-    value: "55.5K+",
-    label: "Followers grown for a single client",
+    value: "India+",
+    label: "Pan-India & international-facing work",
     icon: "people",
   },
 ];
@@ -66,14 +66,14 @@ export const TESTIMONIAL_STORIES = [
 ];
 
 export const TESTIMONIALS_TRUST = {
-  title: "Trusted by Growing Brands",
+  title: "Brands we’ve worked with",
   moreLabel: "+ More Brands",
 };
 
 export const TESTIMONIALS_CTA = {
-  titleBefore: "Let’s Create",
-  titleAccent: "Your Success Story.",
-  body: "Join the brands that trust Stelora Media to create, grow, and make a lasting impact.",
-  cta: "Let’s Talk Strategy",
+  titleBefore: "Let’s make the next chapter of your brand",
+  titleAccent: "count.",
+  body: "Tell us what you are building and where you want to go.",
+  cta: "Work with us",
   href: "/contact",
 };

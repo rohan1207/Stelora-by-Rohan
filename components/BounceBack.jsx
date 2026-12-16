@@ -29,7 +29,7 @@ export default function BounceBack() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="mb-4 md:mb-5"
         >
-          <SectionSticker center>Why clients stay</SectionSticker>
+          <SectionSticker center>Why clients work with us</SectionSticker>
         </motion.div>
 
         <motion.div
@@ -59,7 +59,8 @@ export default function BounceBack() {
           transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="mt-5 max-w-sm font-body text-[0.9rem] leading-relaxed text-stelora-muted md:mt-6 md:text-[0.95rem]"
         >
-          Real brands. Real growth. Together.
+          We take time to understand the business, develop ideas that fit the brand, make them
+          practical to execute and use reporting to learn what needs to improve.
         </motion.p>
       </div>
     </section>

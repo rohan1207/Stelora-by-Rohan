@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Catch A Trip",
+    "industry": "Travel & hospitality",
+    "summary": "Stelora developed a revenue-focused paid marketing approach using destination-led creatives, clear pricing, seasonal urgency and WhatsApp nurturing.",
+    "metrics": [
+      "Northern Lights peak-season campaign",
+      "Japan and Singapore package ad conce",
+      "Meta Ads"
+    ],
+    "image": "/content/creatives/kenya-unexpected.jpg",
+    "slug": "catch-a-trip"
+  },
+  {
+    "title": "Fimitee",
+    "industry": "Fashion & e-commerce",
+    "summary": "We refined purchase-focused campaigns, offer communication, audiences and the website journey, using weekend intent patterns to guide optimisation.",
+    "metrics": [
+      "Purchase-led ads",
+      "Shopify website journey improvements",
+      "offer and creative testing"
+    ],
+    "image": "/content/creatives/vietnam-movement.jpg",
+    "slug": "fimitee"
+  },
+  {
+    "title": "The Arboreal Resort",
+    "industry": "Travel & hospitality",
+    "summary": "We combined resort storytelling, seasonal escape campaigns, search-led content and paid-media optimisation, measuring website actions separately from actual bookings.",
+    "metrics": [
+      "Resort identity",
+      "Lonavala weekend and monsoon campaig",
+      "paid social and Google Ads"
+    ],
+    "image": "/content/creatives/kenya-unexpected.jpg",
+    "slug": "the-arboreal-resort"
+  },
+  {
+    "title": "ShopGlobal",
+    "industry": "International e-commerce",
+    "summary": "We paired culturally specific humour and everyday NRI moments with product discovery and a more intuitive shopping experience. The creative system includes recurring characters Nim and Nok.",
+    "metrics": [
+      "Nim & Nok episodic reel concepts and",
+      "category campaigns",
+      "festive/advent concepts"
+    ],
+    "image": "/content/creatives/codingzen.jpg",
+    "slug": "shopglobal"
+  },
+  {
+    "title": "Taurus Group",
+    "industry": "Financial services",
+    "summary": "A restrained visual system and editorial planning help deliver educational content without diluting financial nuance.",
+    "metrics": [
+      "Corporate LinkedIn calendars",
+      "bonds and liquidity explainers",
+      "RBI and treasury-focused scripts"
+    ],
+    "image": "/content/ads/ad-shot-1.png",
+    "slug": "taurus-group"
+  },
+  {
+    "title": "ExaltRide",
+    "industry": "Automotive & mobility",
+    "summary": "We structured a product-led growth roadmap, creative testing and conversion-oriented product communication, then developed campaigns for hero products and sub-brands.",
+    "metrics": [
+      "Automotive accessory campaigns",
+      "e-commerce banners",
+      "product ad creatives"
+    ],
+    "image": "/content/ads/automobile.png",
+    "slug": "exaltride"
+  }
+]

@@ -96,7 +96,7 @@ export default function FlexReel() {
             transition={{ duration: 0.7, delay: 0.05 }}
             className="stelora-heading stelora-heading--lg"
           >
-            Frames in motion
+            Frames in motion.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -105,8 +105,8 @@ export default function FlexReel() {
             transition={{ duration: 0.65, delay: 0.1 }}
             className="stelora-lede stelora-lede--center max-w-md"
           >
-            Scroll-stopping carousels, collages, and campaign frames — built to be saved,
-            shared, and remembered.
+            A selection of the campaigns, short-form videos, editorial designs and visual systems
+            we have developed with our clients.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 8 }}

@@ -204,13 +204,13 @@ export default function Hero() {
                 href="/contact"
                 className="btn-pill btn-pill-primary px-5 py-2.5 text-[0.62rem] md:px-6 md:text-[0.68rem]"
               >
-                <span>Book a call</span>
+                <span>Book a discovery call</span>
               </Link>
               <Link
-                href="/services"
+                href="/#work"
                 className="btn-pill btn-pill-outline px-5 py-2.5 text-[0.62rem] md:px-6 md:text-[0.68rem]"
               >
-                <span>Explore services</span>
+                <span>Explore our work</span>
                 <span aria-hidden="true">↗</span>
               </Link>
             </motion.div>

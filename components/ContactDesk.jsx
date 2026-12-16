@@ -120,6 +120,7 @@ export default function ContactDesk() {
     company: "",
     interest: "",
     message: "",
+    consent: false,
   });
   const [sent, setSent] = useState(false);
   const [prefilled, setPrefilled] = useState(false);
@@ -151,10 +152,14 @@ export default function ContactDesk() {
     setPrefilled(true);
   }, [router.isReady, router.query, prefilled]);
 
-  const onChange = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }));
+  const onChange = (key) => (e) => {
+    const value = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
 
   const onSubmit = (e) => {
     e.preventDefault();
+    if (!form.consent) return;
     const subject = encodeURIComponent(`Stelora inquiry — ${form.name || "New lead"}`);
     const body = encodeURIComponent(
       [
@@ -162,6 +167,7 @@ export default function ContactDesk() {
         `Email: ${form.email}`,
         `Company / Brand: ${form.company || "—"}`,
         `Looking for: ${form.interest || "—"}`,
+        `Consent to contact: yes`,
         "",
         form.message || "",
       ].join("\n"),
@@ -181,12 +187,13 @@ export default function ContactDesk() {
             <SectionSticker>Contact Us</SectionSticker>
 
             <h1 id="contact-desk-heading" className="contact-desk__title">
-              Let’s Build Something Great{" "}
-              <em className="contact-desk__accent">Together.</em>
+              Tell us about your brand{" "}
+              <em className="contact-desk__accent">and what’s next.</em>
             </h1>
 
             <p className="contact-desk__lede">
-              Have a project, idea or collaboration in mind? We’d love to hear from you.
+              Share what you are looking to build and your current challenge. We’ll use the brief
+              to understand which disciplines are relevant.
             </p>
 
             <ul className="contact-desk__details">
@@ -299,10 +306,11 @@ export default function ContactDesk() {
                 </div>
 
                 <h2 className="contact-desk__letter-title">
-                  Send Us a Message <span aria-hidden>👋</span>
+                  Send Us a Message
                 </h2>
                 <p className="contact-desk__letter-sub">
-                  Tell us a little about your brand — we’ll get back within a day.
+                  Name, work email, company, services required and a short brief — include
+                  industry, objective, timeline or budget if helpful.
                 </p>
 
                 <label className="contact-desk__field">
@@ -326,7 +334,7 @@ export default function ContactDesk() {
                   <input
                     type="email"
                     name="email"
-                    placeholder="Your Email"
+                    placeholder="Work email"
                     required
                     value={form.email}
                     onChange={onChange("email")}
@@ -374,11 +382,28 @@ export default function ContactDesk() {
                   <textarea
                     name="message"
                     rows={4}
-                    placeholder="Tell us about your project..."
+                    placeholder="Objective, website/social link, timeline, approximate monthly budget (optional)…"
                     required
                     value={form.message}
                     onChange={onChange("message")}
                   />
+                </label>
+
+                <label
+                  className="contact-desk__field"
+                  style={{ alignItems: "flex-start", gap: "0.65rem", cursor: "pointer" }}
+                >
+                  <input
+                    type="checkbox"
+                    name="consent"
+                    required
+                    checked={form.consent}
+                    onChange={onChange("consent")}
+                    style={{ marginTop: "0.2rem", accentColor: "#1A307B" }}
+                  />
+                  <span style={{ fontSize: "0.78rem", lineHeight: 1.45, color: "inherit" }}>
+                    I consent to be contacted by Stelora Media about this enquiry.
+                  </span>
                 </label>
 
                 <button type="submit" className="contact-desk__submit">

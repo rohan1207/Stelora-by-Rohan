@@ -1,3 +1,128 @@
+.footer-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 2.25rem 0 2rem;
+}
+
+@media (min-width: 1024px) {
+  .footer-cols {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem 2.5rem;
+    padding: 2.5rem 0 2.25rem;
+  }
+}
+
+.footer-cols__cta {
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+}
+
+.footer-cols__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .footer-cols__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-cols__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 0.85fr) minmax(0, 0.85fr);
+    gap: 1.5rem 1.75rem;
+  }
+}
+
+.footer-col__email {
+  display: block;
+  margin-top: 0.95rem;
+  font-family: var(--font-body), "Manrope", sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--stelora-ink, #0c1638);
+  transition: color 0.2s ease;
+}
+
+.footer-col__email:hover {
+  color: var(--stelora-navy, #1a307b);
+}
+
+.footer-col__text {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-body), "Manrope", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--stelora-muted, #5c6480);
+}
+
+.footer-col__links {
+  margin: 0.95rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-col__links a {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stelora-ink, #0c1638);
+  transition: color 0.2s ease;
+}
+
+.footer-col__links a:hover {
+  color: var(--stelora-navy, #1a307b);
+}
+
+.footer-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .footer-bar {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-top: 2rem;
+  }
+}
+
+.footer-bar__copy {
+  max-width: 28rem;
+  text-align: center;
+  font-family: var(--font-body), "Manrope", sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--stelora-muted, #5c6480);
+}
+
+.footer-bar__copy p + p {
+  margin-top: 0.2rem;
+}
+
+@media (min-width: 768px) {
+  .footer-bar__copy {
+    flex: 1;
+  }
+}
+
 .footer-corner {
   position: relative;
   display: grid;

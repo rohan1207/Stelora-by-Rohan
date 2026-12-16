@@ -73,7 +73,7 @@ export default function ServicesPractice() {
             <span>View packages</span>
           </Link>
           <Link href="/contact" className="btn-pill btn-pill-primary px-6 py-3 text-[0.68rem]">
-            <span>Contact us</span>
+            <span>Discuss your requirements</span>
             <span aria-hidden>↗</span>
           </Link>
         </div>

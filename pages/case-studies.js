@@ -1,13 +1,10 @@
 import PageShell from "@/components/PageShell";
 import CaseStudiesPageView from "@/components/CaseStudiesPage";
+import { SEO } from "@/data/siteContent";
 
 export default function CaseStudiesPage() {
   return (
-    <PageShell
-      title="Case Studies"
-      description="Real strategies and measurable results from brands that partner with Stelora Media."
-      bare
-    >
+    <PageShell bare title={SEO.caseStudies.title} description={SEO.caseStudies.description}>
       <CaseStudiesPageView />
     </PageShell>
   );

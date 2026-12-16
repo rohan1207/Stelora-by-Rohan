@@ -1,13 +1,10 @@
 import PageShell from "@/components/PageShell";
 import PackagesPageView from "@/components/PackagesPage";
+import { SEO } from "@/data/siteContent";
 
 export default function PackagesPage() {
   return (
-    <PageShell
-      bare
-      title="Packages"
-      description="Flexible, result-driven Stelora Media packages — Forme Start, Signature, and Full Circle growth plans."
-    >
+    <PageShell bare title={SEO.packages.title} description={SEO.packages.description}>
       <PackagesPageView />
     </PageShell>
   );
