@@ -1,0 +1,183 @@
+/* —— Lens focus-scale navigator (home, wide screens only) —— */
+.lens-scale {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.85rem 0.5rem 0.6rem 0.6rem;
+  border: 1px solid rgba(26, 48, 123, 0.12);
+  border-radius: 999px;
+  background: rgba(244, 242, 236, 0.82);
+  box-shadow: 0 14px 32px rgba(12, 22, 56, 0.12);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(16px, -50%);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Only where there is a free gutter beside the 1280px content column */
+@media (min-width: 1380px) {
+  .lens-scale {
+    display: flex;
+  }
+}
+
+.lens-scale.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+}
+
+/* Current chapter printed up the barrel; refocuses on every change */
+.lens-scale__now {
+  align-self: center;
+  margin-bottom: 0.6rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stelora-navy);
+  animation: lens-refocus 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lens-refocus {
+  from {
+    filter: blur(4px);
+    opacity: 0.2;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+.lens-scale__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lens-scale__row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Labels slide out (and sharpen) only while the scale is hovered */
+.lens-scale__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stelora-navy);
+  filter: blur(3px);
+  opacity: 0;
+  transition:
+    max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.lens-scale:hover .lens-scale__label,
+.lens-scale:focus-within .lens-scale__label {
+  max-width: 8rem;
+  opacity: 0.5;
+  filter: blur(0);
+}
+
+.lens-scale .lens-scale__row:hover .lens-scale__label,
+.lens-scale .lens-scale__row.is-active .lens-scale__label {
+  opacity: 1;
+}
+
+.lens-scale__tick {
+  position: relative;
+  width: 8px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: rgba(26, 48, 123, 0.35);
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.lens-scale__row:hover .lens-scale__tick {
+  width: 13px;
+  background: var(--stelora-navy);
+}
+
+.lens-scale__row.is-active .lens-scale__tick {
+  width: 16px;
+  background: var(--stelora-gold);
+}
+
+/* Focus point on the active distance */
+.lens-scale__row.is-active .lens-scale__tick::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stelora-gold);
+  box-shadow: 0 0 0 3px rgba(232, 162, 58, 0.25);
+  transform: translateY(-50%);
+}
+
+.lens-scale__mark {
+  width: 1.25rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--stelora-muted);
+}
+
+.lens-scale__row.is-active .lens-scale__mark {
+  color: var(--stelora-navy);
+}
+
+.lens-scale__row:focus-visible {
+  outline: 2px solid var(--stelora-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.lens-scale__unit {
+  align-self: flex-end;
+  width: 1.25rem;
+  margin-top: 0.15rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.5rem;
+  color: var(--stelora-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-scale,
+  .lens-scale__label,
+  .lens-scale__now {
+    transition: none;
+    animation: none;
+  }
+}

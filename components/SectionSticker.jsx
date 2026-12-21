@@ -1,5 +1,6 @@
 /**
  * About-style Caveat label used sitewide for section consistency.
+ * `index` adds a small chapter number (homepage rhythm).
  */
 export default function SectionSticker({
   children,
@@ -7,6 +8,7 @@ export default function SectionSticker({
   center = false,
   onDark = false,
   small = false,
+  index,
   as: Tag = "div",
 }) {
   const classes = [
@@ -21,9 +23,15 @@ export default function SectionSticker({
 
   return (
     <Tag className={classes}>
-      <span className="stelora-sticker__star" aria-hidden>
-        ✦
-      </span>
+      {index ? (
+        <span className="stelora-sticker__index" aria-hidden>
+          {index}
+        </span>
+      ) : (
+        <span className="stelora-sticker__star" aria-hidden>
+          ✦
+        </span>
+      )}
       {children}
     </Tag>
   );

@@ -2,49 +2,52 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import SectionSticker from "@/components/SectionSticker";
 
-/** Achievement packs — clusters share a color; reward text floats on break. */
+/**
+ * Achievement packs — the outcomes named in the homepage promise.
+ * Rewards stay qualitative: the content pack forbids figures that read as promises.
+ */
 const PACKS = [
   {
-    name: "Growth",
-    color: "#e85d5d",
-    highlight: "#ff8f8f",
-    shadow: "#b83a3a",
-    rewards: ["Growth ++", "Growth +12%", "Growth unlocked"],
+    name: "Clarity",
+    color: "#1a307b",
+    highlight: "#4a62b3",
+    shadow: "#0c1638",
+    rewards: ["Clarity", "Sharper message", "Clear brief"],
   },
   {
-    name: "Sales",
-    color: "#f0c040",
-    highlight: "#ffe07a",
-    shadow: "#c49212",
-    rewards: ["Sales 50%+", "Sales spike", "Pipeline win"],
+    name: "Recognition",
+    color: "#e8a23a",
+    highlight: "#f6c878",
+    shadow: "#b77713",
+    rewards: ["Recognition", "Seen & remembered", "Distinct voice"],
   },
   {
-    name: "Profit",
-    color: "#3d8bfd",
-    highlight: "#7eb3ff",
-    shadow: "#1a5fd0",
-    rewards: ["Profit ↑", "Margin ↑", "MRR ++"],
+    name: "Enquiries",
+    color: "#3a56c5",
+    highlight: "#7088e0",
+    shadow: "#22389a",
+    rewards: ["Qualified enquiry", "Right audience", "Warm lead"],
   },
   {
-    name: "Reach",
-    color: "#2fc98a",
-    highlight: "#6eebb0",
-    shadow: "#1a9a64",
-    rewards: ["Reach 2×", "Awareness +", "Visibility ↑"],
+    name: "Experience",
+    color: "#d9644a",
+    highlight: "#ef8d76",
+    shadow: "#a8432d",
+    rewards: ["Better experience", "Smoother site", "Easy to use"],
   },
   {
-    name: "Loyalty",
-    color: "#a78bfa",
-    highlight: "#c4b5fd",
-    shadow: "#7c5cf0",
-    rewards: ["Loyalty ++", "Retention ↑", "Reviews ↑"],
+    name: "Journey",
+    color: "#7ea0e8",
+    highlight: "#a9c1f2",
+    shadow: "#4f72c2",
+    rewards: ["Efficient journey", "Fewer drop-offs", "Clear next step"],
   },
   {
-    name: "Momentum",
-    color: "#fb923c",
-    highlight: "#fdba74",
-    shadow: "#d97706",
-    rewards: ["ROAS ++", "Conversion ↑", "Breakthrough"],
+    name: "Evidence",
+    color: "#c9a46a",
+    highlight: "#e3c997",
+    shadow: "#977640",
+    rewards: ["Evidence", "Learned & refined", "Informed call"],
   },
 ];
 
@@ -715,18 +718,9 @@ export default function SteloraBreaker() {
     <section
       id="lift"
       data-scroll-dwell
-      className="stelora-breaker relative flex min-h-[100svh] flex-col overflow-hidden border-t border-stelora-line bg-stelora-canvas md:h-[100svh] md:max-h-[100svh]"
+      className="stelora-breaker relative flex min-h-[100svh] flex-col overflow-hidden md:h-[100svh] md:max-h-[100svh]"
       aria-labelledby="breaker-heading"
     >
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(55% 50% at 50% 30%, rgba(26, 48, 123, 0.05) 0%, transparent 65%), linear-gradient(180deg, #f9f7f2 0%, #f4f2ec 100%)",
-        }}
-        aria-hidden
-      />
-
       <div className="relative z-10 mx-auto w-full max-w-5xl shrink-0 px-5 pt-5 text-center md:px-8 md:pt-6">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -744,7 +738,7 @@ export default function SteloraBreaker() {
           transition={{ duration: 0.7, delay: 0.05 }}
           className="stelora-heading stelora-heading--md"
         >
-          Stelora lifts your brand
+          Break through to what your brand needs next.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 8 }}
@@ -753,7 +747,8 @@ export default function SteloraBreaker() {
           transition={{ duration: 0.6, delay: 0.08 }}
           className="stelora-lede stelora-lede--center max-w-lg"
         >
-          Guide the brand with Stelora. Crack growth, sales, profit — every hit is a win.
+          Clarity, stronger recognition, qualified enquiries, a better digital experience or a
+          more efficient customer journey — steer the ball and unlock each one.
         </motion.p>
       </div>
 

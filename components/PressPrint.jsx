@@ -403,9 +403,9 @@ async function buildFounderPage() {
   const navy = "#1a307b";
 
   // Copy left, polaroid right — stickers live in the mid gap (left of photo)
-  const textLeft = 120;
-  const textTop = 82;
-  const textMaxW = 460;
+  const textLeft = 112;
+  const textTop = 78;
+  const textMaxW = 512;
   const photoW = 220;
   const photoH = 274;
   const photoX = PAGE_W - photoW - 118;
@@ -440,40 +440,43 @@ async function buildFounderPage() {
   let y = textTop;
 
   ctx.fillStyle = muted;
-  ctx.font = `400 28px ${hand}`;
-  ctx.fillText("From my desk —", textLeft, y);
-  y += 48;
-
-  ctx.fillStyle = navy;
-  ctx.font = `700 46px ${hand}`;
-  ctx.fillText("I built Stelora", textLeft, y);
-  y += 52;
-  ctx.fillText("for brands that care.", textLeft, y);
+  ctx.font = `400 26px ${hand}`;
+  ctx.fillText("A note from the founder —", textLeft, y);
   y += 44;
 
+  ctx.fillStyle = navy;
+  ctx.font = `700 38px ${hand}`;
+  ctx.fillText("Marketing should make sense", textLeft, y);
+  y += 42;
+  ctx.fillText("to the business behind the brand.", textLeft, y);
+  y += 50;
+
+  // Founder draft from the client content pack (About → note from Divya Chauhan)
   const paragraphs = [
-    "I believe brands deserve work that feels human — sharp enough to rank, warm enough to remember. Social, SEO, ads, stories: not filler, but craft.",
-    "I lead with clarity and curiosity. Every brand has a voice worth amplifying. Stelora is my studio for that work — not a factory.",
-    "If you want to grow with intention, then be seen — I'm here.",
+    "A beautiful campaign is important, but so is the thinking behind it, the customer it is meant for and the decision it helps someone make.",
+    "Every brand needs its own voice and its own approach. We combine creative thinking with practical execution and take responsibility for the work we put into the world.",
   ];
 
   ctx.fillStyle = ink;
   ctx.font = `500 28px ${hand}`;
-  const lineH = 34;
+  const lineH = 35;
   for (const para of paragraphs) {
     const lines = wrapLines(ctx, para, textMaxW);
     for (const line of lines) {
-      if (y > PAGE_H - 100) break;
+      if (y > PAGE_H - 96) break;
       ctx.fillText(line, textLeft, y);
       y += lineH;
     }
     y += 14;
   }
 
-  const signY = Math.min(Math.max(y + 14, PAGE_H - 100), PAGE_H - 78);
+  const signY = Math.min(y + 26, PAGE_H - 74);
   ctx.fillStyle = navy;
-  ctx.font = `600 34px ${hand}`;
-  ctx.fillText("— Divya", textLeft, signY);
+  ctx.font = `600 32px ${hand}`;
+  ctx.fillText("— Divya Chauhan", textLeft, signY);
+  ctx.fillStyle = muted;
+  ctx.font = `400 22px ${hand}`;
+  ctx.fillText("Founder, Stelora Media", textLeft + 4, signY + 28);
 
   // Light tape only on outer corners — keep left margin clear of clutter
   drawWashiTape(ctx, 78, 44, 100, 20, -26, "#1a307b");
@@ -549,10 +552,10 @@ export default function PressPrint() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-t border-stelora-line bg-stelora-canvas"
+      className="relative overflow-hidden"
       aria-labelledby="scrap-heading"
     >
-      <div className="mx-auto max-w-7xl px-3 py-10 md:px-6 md:py-14">
+      <div className="mx-auto max-w-7xl px-3 py-12 md:px-6 md:py-20">
         <h2 id="scrap-heading" className="sr-only">
           A note from Divya Chauhan
         </h2>

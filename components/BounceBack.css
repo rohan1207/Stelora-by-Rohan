@@ -1,0 +1,76 @@
+/* Why clients work with us + closing CTA (dark band) */
+.bounce-back__disc {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid rgba(255, 244, 224, 0.2);
+  border-radius: 999px;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stelora-cream);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.bounce-back__disc:hover {
+  transform: translateY(-3px);
+  border-color: var(--stelora-gold);
+  background: rgba(232, 162, 58, 0.12);
+}
+
+.bounce-back__disc-n {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--stelora-gold);
+}
+
+.bounce-back__cta {
+  width: 100%;
+  max-width: 40rem;
+  margin-top: 3.5rem;
+}
+
+.bounce-back__rule {
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  margin: 0 auto 1.75rem;
+  border-radius: 2px;
+  background: var(--stelora-gold);
+}
+
+.bounce-back__cta-title {
+  margin: 0;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--stelora-cream);
+}
+
+.bounce-back__cta-body {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-body), "Manrope", sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 244, 224, 0.72);
+}
+
+.bounce-back__ghost {
+  border: 1px solid rgba(255, 244, 224, 0.35);
+  color: var(--stelora-cream);
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.bounce-back__ghost:hover {
+  background: var(--stelora-cream);
+  color: var(--stelora-night);
+}

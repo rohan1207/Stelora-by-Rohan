@@ -105,16 +105,22 @@ export default function TextScatter({
       className={`text-scatter select-none ${className}`}
       aria-label={text}
     >
-      {text.split("").map((char, i) => (
-        <Letter
-          key={`${i}-${char}`}
-          char={char}
-          velocity={velocity}
-          rotation={rotation}
-          scale={scale}
-          returnAfter={returnAfter}
-          duration={duration}
-        />
+      {/* Letters are grouped per word so lines only ever break between words */}
+      {text.split(" ").map((word, w, words) => (
+        <span key={`${w}-${word}`} className="inline-block whitespace-nowrap">
+          {word.split("").map((char, i) => (
+            <Letter
+              key={`${i}-${char}`}
+              char={char}
+              velocity={velocity}
+              rotation={rotation}
+              scale={scale}
+              returnAfter={returnAfter}
+              duration={duration}
+            />
+          ))}
+          {w < words.length - 1 ? <span className="inline-block w-[0.28em]" aria-hidden /> : null}
+        </span>
       ))}
     </Tag>
   );

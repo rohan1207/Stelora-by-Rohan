@@ -70,24 +70,6 @@ const RING_ITEMS = [
     title: "Reel Glow",
     subtitle: "Motion",
   },
-  {
-    src: "/content/ads/automobile.png",
-    alt: "Automotive campaign",
-    title: "Automobile",
-    subtitle: "Ads",
-  },
-  {
-    src: "/content/ads/pune-real-estate.png",
-    alt: "Real estate campaign",
-    title: "Real Estate",
-    subtitle: "Ads",
-  },
-  {
-    src: "/content/ads/ad-shot-1.png",
-    alt: "Campaign ad still",
-    title: "Ad Frame",
-    subtitle: "Ads",
-  },
 ];
 
 /**
@@ -98,20 +80,11 @@ export default function CircularReel() {
     <section
       id="carousels"
       data-scroll-dwell
-      className="relative border-t border-stelora-line bg-stelora-canvas"
+      className="relative"
       style={{ height: "158svh" }}
       aria-labelledby="carousels-heading"
     >
       <div className="sticky top-0 flex h-[100svh] max-h-[100svh] flex-col overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(55% 50% at 50% 45%, rgba(26, 48, 123, 0.08) 0%, transparent 70%), linear-gradient(180deg, #f7f5ef 0%, #f4f2ec 55%, #ebe8e0 100%)",
-          }}
-          aria-hidden
-        />
-
         <div className="relative z-10 mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center px-5 pt-6 text-center md:px-8 md:pt-8">
           <motion.div
             initial={{ opacity: 0, y: 10 }}

@@ -14,6 +14,11 @@
   --stelora-surface: #ffffff;
   --stelora-on-image: #fff4e0;
   --stelora-black: #050505;
+  /* Deep band + single warm accent — the only colours besides navy/cream */
+  --stelora-night: #0b1433;
+  --stelora-night-2: #13215a;
+  --stelora-gold: #e8a23a;
+  --stelora-gold-soft: #f6d9a6;
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Manrope", sans-serif;
   --font-hand: "Caveat", cursive;
@@ -39,10 +44,11 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  /* One continuous canvas — a faint dot grid echoes the hero's cursor grid
+     so stacked sections never show colour seams. */
   background-color: var(--stelora-canvas);
-  background-image:
-    radial-gradient(90% 60% at 50% -5%, rgba(26, 48, 123, 0.08), transparent 55%),
-    linear-gradient(180deg, #f7f5ef 0%, var(--stelora-canvas) 40%, #ebe8e0 100%);
+  background-image: radial-gradient(rgba(26, 48, 123, 0.085) 1px, transparent 1.2px);
+  background-size: 26px 26px;
   color: var(--stelora-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -65,8 +71,51 @@ img {
   display: block;
 }
 
+/* Deep navy band — used twice on the home page for rhythm and contrast */
+.band-dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--stelora-cream);
+  background:
+    radial-gradient(60% 80% at 15% 0%, rgba(74, 98, 179, 0.38), transparent 62%),
+    radial-gradient(50% 70% at 92% 100%, rgba(126, 160, 232, 0.2), transparent 65%),
+    linear-gradient(180deg, var(--stelora-night-2) 0%, var(--stelora-night) 100%);
+}
+
+/* Fine cream grid that fades toward the edges */
+.band-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 244, 224, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 244, 224, 0.06) 1px, transparent 1px);
+  background-size: 70px 70px;
+  -webkit-mask-image: radial-gradient(70% 80% at 50% 50%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(70% 80% at 50% 50%, #000 20%, transparent 100%);
+}
+
+.band-dark .stelora-sticker {
+  background: var(--stelora-cream);
+  color: var(--stelora-navy);
+}
+
 /* Premium pill button + glass shine (L → R) */
 @layer components {
+  .btn-pill-gold {
+    background-color: var(--stelora-gold);
+    color: var(--stelora-night);
+    box-shadow: 0 10px 26px rgba(232, 162, 58, 0.28);
+  }
+
+  .btn-pill-gold:hover {
+    background-color: var(--stelora-gold-soft);
+    box-shadow: 0 14px 32px rgba(232, 162, 58, 0.38);
+  }
+
   .btn-pill {
     position: relative;
     display: inline-flex;

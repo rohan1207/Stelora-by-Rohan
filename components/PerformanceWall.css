@@ -12,19 +12,12 @@
   isolation: isolate;
   overflow: hidden;
   width: 100%;
-  border-top: 1px solid var(--pw-line);
-  border-bottom: 1px solid var(--pw-line);
-  background: var(--pw-canvas);
+  background: transparent;
   color: var(--pw-ink);
 }
 
 .perf-wall__glow {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(55% 40% at 50% 0%, rgba(26, 48, 123, 0.07), transparent 60%),
-    linear-gradient(180deg, #f9f7f2 0%, var(--pw-canvas) 50%, #ebe7df 100%);
+  display: none;
 }
 
 .perf-wall__copy {
@@ -32,7 +25,7 @@
   z-index: 4;
   margin: 0 auto;
   max-width: 42rem;
-  padding: 3.75rem 1.25rem 0;
+  padding: 5rem 1.25rem 0;
   text-align: center;
 }
 
@@ -69,8 +62,8 @@
   width: 100%;
   height: min(58svh, 520px);
   min-height: 360px;
-  margin-top: 2.25rem;
-  margin-bottom: 2.5rem;
+  margin-top: 2.5rem;
+  margin-bottom: 4rem;
   perspective: 1600px;
   perspective-origin: 50% 50%;
   overflow: hidden;

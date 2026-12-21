@@ -65,20 +65,11 @@ export default function FlexReel() {
       id="creatives"
       ref={trackRef}
       data-scroll-dwell
-      className="relative border-t border-stelora-line bg-stelora-canvas"
+      className="relative"
       style={{ height: `calc(100svh + ${(COUNT - 1) * STEP_VH}svh)` }}
       aria-labelledby="creatives-heading"
     >
       <div className="sticky top-0 flex h-[100svh] max-h-[100svh] flex-col overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(55% 45% at 50% 55%, rgba(26, 48, 123, 0.07) 0%, transparent 70%), linear-gradient(180deg, #f7f5ef 0%, #f4f2ec 50%, #ebe8e0 100%)",
-          }}
-          aria-hidden
-        />
-
         <div className="relative z-10 mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center px-5 pt-8 text-center md:px-8 md:pt-10">
           <motion.div
             initial={{ opacity: 0, y: 10 }}

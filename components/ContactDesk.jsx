@@ -129,7 +129,9 @@ export default function ContactDesk() {
     if (!router.isReady || prefilled) return;
     const pkg = typeof router.query.package === "string" ? router.query.package : "";
     const needRaw = typeof router.query.need === "string" ? router.query.need : "";
-    const interest = PACKAGE_CONTACT_MAP[pkg] || "";
+    const interestRaw = typeof router.query.interest === "string" ? router.query.interest : "";
+    const interest =
+      PACKAGE_CONTACT_MAP[pkg] || (CONTACT_INTERESTS.includes(interestRaw) ? interestRaw : "");
     if (!interest && !needRaw) return;
 
     let need = needRaw;

@@ -1,10 +1,7 @@
 .instr-dials {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid rgba(26, 48, 123, 0.1);
-  background:
-    radial-gradient(55% 70% at 50% 0%, rgba(26, 48, 123, 0.07) 0%, transparent 68%),
-    linear-gradient(180deg, #f9f7f2 0%, #f4f2ec 55%, #efebe3 100%);
+  background: transparent;
 }
 
 .instr-dials__glow {
@@ -20,18 +17,18 @@
   z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1.75rem 1.25rem 1.85rem;
+  padding: 3.5rem 1.25rem 3.75rem;
 }
 
 @media (min-width: 768px) {
   .instr-dials__inner {
-    padding: 2.1rem 2rem 2.25rem;
+    padding: 5rem 2rem 5.25rem;
   }
 }
 
 .instr-dials__head {
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
 }
 
 .instr-dials__accent {
@@ -71,6 +68,14 @@
 .instr-dial:focus-visible {
   box-shadow: 0 0 0 2px #f7f3eb, 0 0 0 4px rgba(26, 48, 123, 0.35);
   border-radius: 1.25rem;
+}
+
+/* Face = square box around the ring so the readout is positioned against the
+   ring only (not the label + caption that sit beneath it). */
+.instr-dial__face {
+  position: relative;
+  display: block;
+  width: 100%;
 }
 
 .instr-dial__svg {
@@ -129,6 +134,32 @@
   color: #1a307b;
 }
 
+/* "How we work" variant — larger label + caption under each gauge */
+.instr-dial__label {
+  max-width: none;
+  margin-top: 0.6rem;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #0c1638;
+}
+
+.instr-dial__note {
+  max-width: 19ch;
+  margin-top: 0.3rem;
+  font-family: var(--font-body), "Manrope", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  color: #5c6480;
+}
+
+.instr-dial:hover .instr-dial__label {
+  color: #1a307b;
+}
+
 @media (max-width: 900px) {
   .instr-dial {
     width: min(180px, 40vw) !important;
@@ -150,6 +181,10 @@
   }
 
   .instr-dial__label {
-    font-size: 0.6rem;
+    font-size: 0.7rem;
+  }
+
+  .instr-dial__note {
+    font-size: 0.7rem;
   }
 }

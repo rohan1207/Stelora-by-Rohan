@@ -55,18 +55,9 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="footer relative overflow-hidden border-t border-stelora-line"
+      className="footer relative overflow-hidden"
       aria-labelledby="footer-heading"
     >
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(70% 55% at 15% 0%, rgba(26, 48, 123, 0.07) 0%, transparent 55%), linear-gradient(180deg, #f9f7f2 0%, #f4f2ec 45%, #ebe7df 100%)",
-        }}
-        aria-hidden
-      />
-
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-8 pt-12 sm:px-8 md:px-10 md:pt-20 lg:px-14 lg:pt-24">
         {/* Top CTA */}
         <div className="flex items-start justify-between gap-6 border-b border-stelora-line/80 pb-10 md:gap-8 md:pb-14">

@@ -49,6 +49,7 @@ export default function Hero() {
 
   return (
     <section
+      id="top"
       className="relative min-h-[100svh] overflow-x-hidden bg-stelora-canvas pt-[4.25rem] md:h-[100svh] md:max-h-[100svh] md:overflow-hidden md:pt-0"
       aria-labelledby="hero-brand"
     >
@@ -57,7 +58,7 @@ export default function Hero() {
           <CursorGridClient
             cellSize={70}
             color="#1A307B"
-            gridColor="#9AA3B8"
+            gridColor="#B7BDD0"
             radius={140}
             falloff="smooth"
             holdTime={400}
@@ -65,7 +66,7 @@ export default function Hero() {
             lineWidth={1.55}
             maxOpacity={1}
             fillOpacity={0.08}
-            gridOpacity={0.28}
+            gridOpacity={0.22}
             cellRadius={0}
             clickPulse
             pulseSpeed={600}
@@ -195,6 +196,13 @@ export default function Hero() {
               {...fade(0.35)}
             >
               We bring brands into focus.
+            </motion.p>
+            <motion.p
+              className="mx-auto mt-3 max-w-[34rem] px-2 font-body text-[0.8rem] font-medium leading-relaxed text-stelora-muted md:text-[0.92rem]"
+              {...fade(0.4)}
+            >
+              Strategy, storytelling, design and performance marketing for brands that want to be
+              seen, understood and chosen.
             </motion.p>
             <motion.div
               className="pointer-events-auto mt-4 flex flex-wrap justify-center gap-2.5 md:mt-5 md:gap-3"
@@ -340,9 +348,9 @@ export default function Hero() {
               </div>
               <pre className="overflow-x-auto p-2.5 font-mono text-[9px] leading-relaxed text-stelora-ink sm:text-[10px]">
 {`~ $ whoami
-Full-stack growth agency
+Pune · Pan-India · Global
 ~ $ ls services/
-social/ seo/ ads/ brand/`}
+social/ ads/ seo/ brand/ web/`}
               </pre>
             </div>
           </motion.div>

@@ -1,0 +1,455 @@
+/* —— Selected case studies (sticky stack) —— */
+.selected-cases {
+  position: relative;
+  scroll-margin-top: 5rem;
+}
+
+.sc-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 1rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .sc-inner {
+    padding: 6rem 2rem 5rem;
+  }
+}
+
+.sc-head {
+  margin-bottom: 2.25rem;
+}
+
+.sc-head__accent {
+  font-family: var(--font-hand), "Caveat", cursive;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15em;
+  color: var(--stelora-navy);
+}
+
+.sc-head__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.sc-head__lede {
+  max-width: 36rem;
+}
+
+.sc-head__all {
+  flex-shrink: 0;
+}
+
+/* Stack */
+.sc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 820px) {
+  .sc-stack {
+    gap: 0;
+  }
+
+  .sc-slot {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 0.9rem);
+    padding-bottom: 7vh;
+  }
+
+  .sc-slot:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.sc-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 1.6rem;
+  transform-origin: 50% 0%;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 30px 60px -30px rgba(12, 22, 56, 0.35);
+  will-change: transform;
+}
+
+@media (min-width: 820px) {
+  .sc-card {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    min-height: min(36rem, calc(100svh - 9rem));
+  }
+}
+
+/* Themes — brand palette only */
+.sc-card--paper {
+  background: #fffdf8;
+  color: var(--stelora-ink);
+  border: 1px solid var(--stelora-line);
+}
+
+.sc-card--cream {
+  background: var(--stelora-cream);
+  color: var(--stelora-ink);
+  border: 1px solid rgba(232, 162, 58, 0.35);
+}
+
+.sc-card--night {
+  background:
+    radial-gradient(90% 80% at 0% 0%, rgba(74, 98, 179, 0.28), transparent 60%),
+    var(--stelora-night);
+  color: var(--stelora-cream);
+}
+
+.sc-card--navy {
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(126, 160, 232, 0.25), transparent 60%),
+    var(--stelora-navy);
+  color: var(--stelora-cream);
+}
+
+.sc-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.4rem 1.7rem;
+}
+
+@media (min-width: 1024px) {
+  .sc-card__body {
+    padding: 2.6rem 2.8rem 2.6rem;
+  }
+}
+
+.sc-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-family: var(--font-body), "Manrope", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sc-card__count {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.sc-card__count span {
+  opacity: 0.45;
+}
+
+.sc-card__pill {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+}
+
+.sc-card__type {
+  opacity: 0.55;
+}
+
+.sc-card__client {
+  margin-top: 1.6rem;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.sc-card__title {
+  margin-top: 0.55rem;
+  font-family: var(--font-hand), "Caveat", cursive;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--stelora-navy);
+}
+
+.sc-card--night .sc-card__title,
+.sc-card--navy .sc-card__title {
+  color: var(--stelora-gold);
+}
+
+.sc-card__brief {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.6rem;
+}
+
+@media (min-width: 1024px) {
+  .sc-card__brief {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+    margin-top: 2.4rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid currentColor;
+    border-top-color: color-mix(in srgb, currentColor 14%, transparent);
+    margin-bottom: 2rem;
+  }
+
+  .sc-card__cta {
+    margin-top: auto;
+  }
+}
+
+.sc-card__brief dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.sc-card__brief dt::before {
+  content: "";
+  width: 1.1rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.sc-card__brief dd {
+  margin-top: 0.5rem;
+  font-family: var(--font-body), "Manrope", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0.86;
+}
+
+.sc-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  align-self: flex-start;
+  margin-top: 1.8rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--stelora-navy);
+  color: var(--stelora-cream);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    gap 0.25s ease;
+}
+
+.sc-card--night .sc-card__cta,
+.sc-card--navy .sc-card__cta {
+  background: var(--stelora-gold);
+  color: var(--stelora-night);
+}
+
+.sc-card__arrow {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sc-card__cta:hover {
+  gap: 1.1rem;
+}
+
+.sc-card__cta:hover .sc-card__arrow {
+  transform: rotate(-45deg);
+}
+
+.sc-card__cta:focus-visible {
+  outline: 2px solid var(--stelora-gold);
+  outline-offset: 3px;
+}
+
+/* Visual — framed like a viewfinder */
+.sc-card__visual {
+  position: relative;
+  display: block;
+  min-height: 15rem;
+  margin: 0 0.75rem 0.75rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: var(--stelora-night);
+}
+
+@media (min-width: 820px) {
+  .sc-card__visual {
+    margin: 0.75rem 0.75rem 0.75rem 0;
+  }
+}
+
+.sc-card__visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  filter: saturate(0.92);
+  transition:
+    transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.6s ease;
+}
+
+.sc-card:hover .sc-card__visual img {
+  transform: scale(1.1);
+  filter: saturate(1.05);
+}
+
+.sc-vf {
+  position: absolute;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-color: var(--stelora-gold);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  transition: inset 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sc-vf--tl {
+  top: 1.1rem;
+  left: 1.1rem;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.sc-vf--tr {
+  top: 1.1rem;
+  right: 1.1rem;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.sc-vf--bl {
+  bottom: 1.1rem;
+  left: 1.1rem;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.sc-vf--br {
+  bottom: 1.1rem;
+  right: 1.1rem;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.sc-card:hover .sc-vf--tl {
+  top: 2rem;
+  left: 2rem;
+}
+
+.sc-card:hover .sc-vf--tr {
+  top: 2rem;
+  right: 2rem;
+}
+
+.sc-card:hover .sc-vf--bl {
+  bottom: 2rem;
+  left: 2rem;
+}
+
+.sc-card:hover .sc-vf--br {
+  bottom: 2rem;
+  right: 2rem;
+}
+
+.sc-card__focus {
+  position: absolute;
+  left: 50%;
+  bottom: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(11, 20, 51, 0.62);
+  backdrop-filter: blur(8px);
+  color: var(--stelora-cream);
+  font-family: var(--font-body), "Manrope", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.sc-card__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--stelora-gold);
+  box-shadow: 0 0 0 0 rgba(232, 162, 58, 0.6);
+  animation: sc-pulse 1.8s ease-out infinite;
+}
+
+@keyframes sc-pulse {
+  70% {
+    box-shadow: 0 0 0 0.45rem rgba(232, 162, 58, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 162, 58, 0);
+  }
+}
+
+/* Typographic panel where no approved visual exists */
+.sc-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 2.5rem 2.75rem;
+  background:
+    linear-gradient(rgba(255, 244, 224, 0.07) 1px, transparent 1px) 0 0 / 100% 2.75rem,
+    linear-gradient(90deg, rgba(255, 244, 224, 0.07) 1px, transparent 1px) 0 0 / 2.75rem 100%,
+    var(--stelora-night);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--stelora-cream);
+}
+
+.sc-poster span:nth-child(2) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 244, 224, 0.7);
+}
+
+.sc-poster span:nth-child(3) {
+  color: var(--stelora-gold);
+}
+
+.sc-card__shade {
+  position: absolute;
+  inset: 0;
+  background: var(--stelora-night);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-card__dot {
+    animation: none;
+  }
+}

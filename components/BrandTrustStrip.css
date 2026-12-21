@@ -1,7 +1,7 @@
 .brand-trust {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #f9f7f2 0%, #f4f2ec 100%);
+  background: transparent;
 }
 
 .brand-trust__glow {
@@ -14,12 +14,12 @@
 .brand-trust__inner {
   position: relative;
   z-index: 1;
-  padding: 1.65rem 0 1.75rem;
+  padding: 2.75rem 0 3rem;
 }
 
 @media (min-width: 768px) {
   .brand-trust__inner {
-    padding: 2rem 0 2.1rem;
+    padding: 3.5rem 0 3.75rem;
   }
 }
 
@@ -71,6 +71,10 @@
   animation: brand-trust-ltr 38s linear infinite;
 }
 
+.brand-trust__viewport {
+  padding: 0.6rem 0 0.9rem;
+}
+
 .brand-trust__viewport:hover .brand-trust__track {
   animation-play-state: paused;
 }
@@ -88,24 +92,44 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  height: auto;
+  width: 188px;
+  height: 96px;
   min-width: 0;
-  padding: 0.35rem 0.85rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(26, 48, 123, 0.1);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(12, 22, 56, 0.06);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.brand-trust__item:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  border-color: rgba(26, 48, 123, 0.25);
+  box-shadow: 0 16px 32px rgba(12, 22, 56, 0.12);
 }
 
 .brand-trust__logo {
   display: block;
-  height: 64px;
+  max-height: 100%;
   width: auto;
-  max-width: 190px;
+  max-width: 100%;
   object-fit: contain;
   user-select: none;
   pointer-events: none;
-  opacity: 0.92;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.78;
+  transition:
+    filter 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.brand-trust__item:hover .brand-trust__logo {
+  filter: none;
+  opacity: 1;
 }
 
 .brand-trust__meta {
@@ -173,12 +197,9 @@
 
 @media (max-width: 640px) {
   .brand-trust__item {
-    padding: 0.25rem 0.55rem;
-  }
-
-  .brand-trust__logo {
-    height: 48px;
-    max-width: 140px;
+    width: 136px;
+    height: 72px;
+    padding: 0.6rem 0.75rem;
   }
 
   .brand-trust__set {

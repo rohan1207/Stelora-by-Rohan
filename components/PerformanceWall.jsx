@@ -95,7 +95,7 @@ export default function PerformanceWall() {
   }, [items.length]);
 
   return (
-    <section className="perf-wall" aria-labelledby="perf-wall-heading">
+    <section id="performance" className="perf-wall" aria-labelledby="perf-wall-heading">
       <div className="perf-wall__glow" aria-hidden />
 
       <div className="perf-wall__copy">

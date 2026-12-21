@@ -10,8 +10,8 @@ export const PERFORMANCE_SLIDES = [
   },
   {
     id: "ads",
-    src: "/content/ads/automobile.png",
-    alt: "Paid ads creative",
+    src: "/content/creatives/india-maximal.png",
+    alt: "Paid social creative",
     label: "Meta Ads",
   },
   {
@@ -46,8 +46,8 @@ export const PERFORMANCE_SLIDES = [
   },
   {
     id: "commerce",
-    src: "/content/ads/pune-real-estate.png",
-    alt: "Commerce creative",
+    src: "/content/creatives/pastry-engineer.jpg",
+    alt: "Story-led social creative",
     label: "Commerce",
   },
   {

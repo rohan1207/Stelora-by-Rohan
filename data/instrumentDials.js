@@ -1,47 +1,54 @@
-/** Homepage instrument dials — impact metrics for Stelora. */
+/**
+ * Homepage instrument dials — "How we work" (client content pack, About → How we work).
+ * Deliberately not metrics: the pack forbids invented client totals or founding years.
+ */
 
 export const INSTRUMENT_DIAL_SECTION = {
-  kicker: "Impact",
-  titleBefore: "Numbers that mean",
-  titleAccent: "something.",
-  body: "A live read on how far Stelora has come — brands grown, work shipped, and years of building with intent.",
+  kicker: "How we work",
+  titleBefore: "Four steps.",
+  titleAccent: "One loop.",
+  body: "We take time to understand the business, then design, execute and learn from what the work actually achieves.",
 };
 
 export const INSTRUMENT_DIALS = [
   {
-    id: "brands",
-    label: "Brands partnered",
-    value: 25,
+    id: "understand",
+    label: "Understand",
+    note: "Business, audience, category, goals and constraints.",
+    value: 1,
     min: 0,
-    max: 30,
+    max: 4,
     decimals: 0,
-    unit: "+",
+    pad: 2,
   },
   {
-    id: "projects",
-    label: "Projects delivered",
-    value: 50,
+    id: "design",
+    label: "Design",
+    note: "Positioning, messaging, visual direction and channel plan.",
+    value: 2,
     min: 0,
-    max: 60,
+    max: 4,
     decimals: 0,
-    unit: "+",
+    pad: 2,
   },
   {
-    id: "years",
-    label: "Years of experience",
+    id: "execute",
+    label: "Execute",
+    note: "Produce the agreed content, campaigns and experiences.",
+    value: 3,
+    min: 0,
+    max: 4,
+    decimals: 0,
+    pad: 2,
+  },
+  {
+    id: "learn",
+    label: "Learn",
+    note: "Review evidence, resolve gaps and refine the next cycle.",
     value: 4,
     min: 0,
-    max: 5,
+    max: 4,
     decimals: 0,
-    unit: "+",
-  },
-  {
-    id: "industries",
-    label: "Industries served",
-    value: 15,
-    min: 0,
-    max: 18,
-    decimals: 0,
-    unit: "+",
+    pad: 2,
   },
 ];

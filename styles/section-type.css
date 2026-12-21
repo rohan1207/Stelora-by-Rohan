@@ -22,6 +22,23 @@
   line-height: 1;
 }
 
+.stelora-sticker__index {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45rem;
+  height: 1.15rem;
+  margin-right: 0.1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--stelora-navy, #1a307b);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--stelora-cream, #fff4e0);
+  transform: rotate(2deg);
+}
+
 .stelora-sticker--center {
   margin-left: auto;
   margin-right: auto;

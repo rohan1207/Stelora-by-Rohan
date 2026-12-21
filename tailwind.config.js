@@ -18,6 +18,8 @@ module.exports = {
           surface: "var(--stelora-surface)",
           "on-image": "var(--stelora-on-image)",
           black: "var(--stelora-black)",
+          night: "var(--stelora-night)",
+          gold: "var(--stelora-gold)",
         },
       },
       fontFamily: {

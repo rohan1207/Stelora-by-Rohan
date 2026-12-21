@@ -17,17 +17,18 @@ function easeOutBack(t, bounce = 0.3) {
   return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2;
 }
 
-function formatValue(value, decimals) {
-  if (decimals <= 0) return String(Math.round(value));
+function formatValue(value, decimals, pad = 0) {
+  if (decimals <= 0) return String(Math.round(value)).padStart(pad, "0");
   return value.toFixed(decimals);
 }
 
 /** SVG y-down: 0° = right, 90° = down, 180° = left, 270° = up. */
 function polar(cx, cy, r, deg) {
   const rad = (deg * Math.PI) / 180;
+  // Rounded so server and client render identical SVG attributes (no hydration mismatch)
   return {
-    x: cx + r * Math.cos(rad),
-    y: cy + r * Math.sin(rad),
+    x: Math.round((cx + r * Math.cos(rad)) * 1000) / 1000,
+    y: Math.round((cy + r * Math.sin(rad)) * 1000) / 1000,
   };
 }
 
@@ -190,46 +191,53 @@ function Dial({
     );
   }
 
-  const valueText = formatValue(display, stat.decimals ?? 0);
+  const valueText = formatValue(display, stat.decimals ?? 0, stat.pad);
 
   return (
     <button
       type="button"
       className={`instr-dial${live ? " is-live" : ""}`}
       style={{ width: size, maxWidth: "100%" }}
-      aria-label={`${stat.label}: ${formatValue(stat.value, stat.decimals ?? 0)}${stat.unit || ""}`}
+      aria-label={
+        stat.note
+          ? `Step ${formatValue(stat.value, stat.decimals ?? 0, stat.pad)}: ${stat.label}. ${stat.note}`
+          : `${stat.label}: ${formatValue(stat.value, stat.decimals ?? 0)}${stat.unit || ""}`
+      }
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
       onFocus={onHoverStart}
       onBlur={onHoverEnd}
     >
-      <svg
-        className="instr-dial__svg"
-        viewBox={`0 0 ${size} ${size}`}
-        width={size}
-        height={size}
-        aria-hidden
-      >
-        {ticks}
-        <line
-          x1={hub.x}
-          y1={hub.y}
-          x2={tip.x}
-          y2={tip.y}
-          stroke={text}
-          strokeWidth={size * 0.008}
-          strokeLinecap="round"
-        />
-        <circle cx={cx} cy={cy} r={size * 0.018} fill={text} />
-      </svg>
+      <span className="instr-dial__face">
+        <svg
+          className="instr-dial__svg"
+          viewBox={`0 0 ${size} ${size}`}
+          width={size}
+          height={size}
+          aria-hidden
+        >
+          {ticks}
+          <line
+            x1={hub.x}
+            y1={hub.y}
+            x2={tip.x}
+            y2={tip.y}
+            stroke={text}
+            strokeWidth={size * 0.008}
+            strokeLinecap="round"
+          />
+          <circle cx={cx} cy={cy} r={size * 0.018} fill={text} />
+        </svg>
 
-      <div className="instr-dial__readout" style={{ color: text }}>
-        <span className="instr-dial__value">
-          {valueText}
-          {stat.unit ? <span className="instr-dial__unit">{stat.unit}</span> : null}
+        <span className="instr-dial__readout" style={{ color: text }}>
+          <span className="instr-dial__value">
+            {valueText}
+            {stat.unit ? <span className="instr-dial__unit">{stat.unit}</span> : null}
+          </span>
         </span>
-      </div>
+      </span>
       <span className="instr-dial__label">{stat.label}</span>
+      {stat.note ? <span className="instr-dial__note">{stat.note}</span> : null}
     </button>
   );
 }

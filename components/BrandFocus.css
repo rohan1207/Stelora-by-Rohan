@@ -1,0 +1,41 @@
+/* Promise band — dark variant of TrueFocus + outcome chips */
+.brand-focus .focus-word {
+  color: var(--stelora-cream);
+}
+
+.brand-focus .corner {
+  border-color: var(--stelora-gold);
+}
+
+.brand-focus__chip {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid rgba(255, 244, 224, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 244, 224, 0.06);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stelora-cream);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.brand-focus__chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--stelora-gold);
+  background: var(--stelora-gold);
+  color: var(--stelora-night);
+}
+
+@media (max-width: 640px) {
+  .brand-focus__chip {
+    font-size: 0.6rem;
+    padding: 0.42rem 0.75rem;
+  }
+}
