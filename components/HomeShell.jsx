@@ -4,17 +4,17 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrandTrustStrip from "@/components/BrandTrustStrip";
 import PressPrint from "@/components/PressPrint";
-import InstrumentDialSection from "@/components/InstrumentDial";
+// import InstrumentDialSection from "@/components/InstrumentDial";
 import BounceBack from "@/components/BounceBack";
 import WorkIndex from "@/components/WorkIndex";
 // import CaptureDome from "@/components/CaptureDome";
-import FlexReel from "@/components/FlexReel";
+// Frames-in-motion strip, parked for reuse on another page.
+// import FlexReel from "@/components/FlexReel";
 import CircularReel from "@/components/CircularReel";
 import SteloraBreaker from "@/components/SteloraBreaker";
 import BrandFocus from "@/components/BrandFocus";
 import KineticMarquee from "@/components/KineticMarquee";
 import ContactSheet from "@/components/ContactSheet";
-import LensScale from "@/components/LensScale";
 import PerformanceWall from "@/components/PerformanceWall";
 import SelectedCases from "@/components/SelectedCases";
 import BrandMixer from "@/components/BrandMixer";
@@ -122,20 +122,19 @@ export default function HomeShell() {
       {showIntro ? <IntroLanding onComplete={dismissIntro} /> : null}
 
       <Navbar />
-      <LensScale />
       <main>
         <Hero />
         <BrandTrustStrip />
         <PressPrint />
-        <InstrumentDialSection />
+        {/* <InstrumentDialSection /> */}
         <BrandFocus />
         <KineticMarquee />
         <ContactSheet />
+        <WorkIndex />
         <PerformanceWall />
         <SelectedCases />
-        <WorkIndex />
         {/* <CaptureDome /> */}
-        <FlexReel />
+        {/* <FlexReel /> */}
         <CircularReel />
         <SteloraBreaker />
         <BrandMixer />

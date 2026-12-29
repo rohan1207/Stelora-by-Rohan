@@ -53,7 +53,7 @@
   text-align: center;
   animation: flex-carousel-reveal 900ms ease both;
   color: #1a307b;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
 }
 
 .flex-carousel__title {

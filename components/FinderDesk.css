@@ -16,7 +16,7 @@
 }
 
 .finder-desk__heading {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.85rem, 4.2vw, 2.85rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -24,7 +24,7 @@
 }
 
 .finder-desk__heading em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   color: #1a307b;
 }

@@ -25,7 +25,7 @@ module.exports = {
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
         body: ["var(--font-body)", "sans-serif"],
-        hand: ["var(--font-hand)", "cursive"],
+        hand: ["var(--font-display)", "sans-serif"],
       },
       letterSpacing: {
         brand: "-0.04em",

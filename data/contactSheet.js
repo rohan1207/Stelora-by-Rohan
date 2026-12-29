@@ -5,15 +5,15 @@
 
 export const CONTACT_SHEET_COPY = {
   kicker: "What we do",
-  titleBefore: "Every brand gets",
-  titleAccent: "its own frame.",
-  body: "No two brands need exactly the same mix of services. Pick a frame to develop it, then bring in only what your brand needs next.",
+  title: "Services for what your brand needs next.",
+  body: "No two brands need exactly the same mix of services. Open a card to read it, or view every service.",
 };
 
 export const CONTACT_SHEET_FRAMES = [
   {
     id: "social",
     frame: "01",
+    short: "Social",
     title: "Social media & content strategy",
     summary:
       "Build a recognisable brand voice and a repeatable content system across the platforms that matter.",
@@ -25,6 +25,7 @@ export const CONTACT_SHEET_FRAMES = [
   {
     id: "performance",
     frame: "02",
+    short: "Performance",
     title: "Performance marketing",
     summary:
       "Connect paid-media creative and optimisation to meaningful actions across the customer journey.",
@@ -36,6 +37,7 @@ export const CONTACT_SHEET_FRAMES = [
   {
     id: "branding",
     frame: "03",
+    short: "Branding",
     title: "Branding & visual identity",
     summary: "Create identities that are distinct, consistent and practical to use.",
     deliver: ["Logo design", "Visual systems", "Typography and colour direction", "Packaging and brand applications"],
@@ -46,6 +48,7 @@ export const CONTACT_SHEET_FRAMES = [
   {
     id: "web",
     frame: "04",
+    short: "Websites",
     title: "Website design & conversion",
     summary: "Create digital experiences with clearer navigation, content and conversion intent.",
     deliver: ["UI/UX design", "Landing-page strategy", "Website copy", "Development by agreed scope"],
@@ -56,6 +59,7 @@ export const CONTACT_SHEET_FRAMES = [
   {
     id: "seo",
     frame: "05",
+    short: "SEO",
     title: "SEO & editorial growth",
     summary: "Build discoverable content around relevant search intent and useful information.",
     deliver: ["Keyword research", "Metadata", "Article writing", "Internal linking and search reporting"],
@@ -66,6 +70,7 @@ export const CONTACT_SHEET_FRAMES = [
   {
     id: "production",
     frame: "06",
+    short: "Production",
     title: "Creative production",
     summary: "Turn strategy into visual stories that feel right for the brand and platform.",
     deliver: ["Creative direction", "Video scripts and shoot planning", "Editing and motion graphics", "Product imagery and UGC"],
@@ -75,7 +80,9 @@ export const CONTACT_SHEET_FRAMES = [
   },
   {
     id: "b2b",
+    anchor: "linkedin",
     frame: "07",
+    short: "LinkedIn",
     title: "LinkedIn & B2B communication",
     summary:
       "Make professional expertise accessible and credible through consistent editorial communication.",
@@ -86,7 +93,8 @@ export const CONTACT_SHEET_FRAMES = [
   },
   {
     id: "launch",
-    frame: "08",
+    frame: "07",
+    short: "Launches",
     title: "Launch campaigns & offline creative",
     summary:
       "Create a consistent message from teaser to reveal and from digital to physical touchpoints.",

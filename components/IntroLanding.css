@@ -63,7 +63,7 @@
   display: flex;
   align-items: baseline;
   gap: 0.06em;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.45rem, 3.6vw, 1.9rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -80,7 +80,7 @@
 
 .intro-landing__hint {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.2em;

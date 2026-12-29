@@ -411,7 +411,16 @@ const CircularCarousel = ({
       }
       const spanX = Math.max(maxX - minX, 1);
       const spanY = Math.max(maxY - minY, 1);
-      const fit = Math.min(1, width / spanX, height / spanY);
+      const fitAll = Math.min(1, width / spanX, height / spanY);
+      // On a phone the full ring is much wider than the screen, so fitting
+      // every card shrinks the front frame until it is unreadable. Keep the
+      // front card large and let the ring curve off the sides.
+      let fit = fitAll;
+      if (rect.width < 820 && !s.layout.inward) {
+        const targetW = Math.min(s.cardW, rect.width * 0.58);
+        const frontFit = Math.min(1, targetW / s.cardW, height / Math.max(s.cardH, 1));
+        fit = Math.min(1, Math.max(fitAll, frontFit));
+      }
       state.fit = fit;
       state.shift = -((minY + maxY) / 2) * fit - room / 2;
       state.drop = s.axis === 'x' ? (rect.width / fit) * 0.55 + s.cardW : (rect.height / fit) * 0.55 + s.cardH;

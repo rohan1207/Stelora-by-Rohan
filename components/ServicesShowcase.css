@@ -49,7 +49,7 @@
 
 .services-showcase__kicker {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.26em;
@@ -59,7 +59,7 @@
 
 .services-showcase__title {
   margin: 0.45rem 0 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.55rem, 3.2vw, 2.2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -68,7 +68,7 @@
 }
 
 .services-showcase__title em {
-  font-style: italic;
+  font-style: normal;
   color: var(--stelora-navy);
   opacity: 0.7;
 }
@@ -143,7 +143,7 @@
   padding: 0.3rem 0.65rem;
   background: rgba(12, 22, 56, 0.86);
   border: 1px solid rgba(255, 244, 224, 0.1);
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.52rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -190,7 +190,7 @@
 
 .ss-card__name {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.05rem, 1.35vw, 1.22rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -200,7 +200,7 @@
 
 .ss-card__client {
   margin: 0.35rem 0 0;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.82rem;
   line-height: 1.35;
   color: var(--stelora-muted);
@@ -209,7 +209,7 @@
 .ss-card__year {
   flex-shrink: 0;
   padding-top: 0.2rem;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -229,13 +229,13 @@
 
 .services-showcase__foot p {
   margin: 0;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.78rem;
   color: var(--stelora-muted);
 }
 
 .services-showcase__foot-mark {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.18em;

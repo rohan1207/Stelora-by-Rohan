@@ -2,7 +2,7 @@
 @media (max-width: 819px) {
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
   }
 
@@ -19,6 +19,12 @@
     height: 4.25rem !important;
   }
 
+  header.fixed > div {
+    background-color: var(--stelora-canvas) !important;
+    border-bottom-color: var(--stelora-line) !important;
+    box-shadow: 0 8px 22px rgba(12, 22, 56, 0.08);
+  }
+
   header nav img {
     height: 2.4rem !important;
   }
@@ -33,28 +39,323 @@
   }
 
   .lanyard-wrapper {
-    transform: scale(0.78);
-    transform-origin: center 18%;
+    transform: none;
+    transform-origin: center center;
+  }
+
+  /* Phone hero: same collage language as desktop, scaled into one screen */
+  section[aria-labelledby="hero-brand"] {
+    height: 100svh;
+    max-height: 100svh;
+    min-height: 100svh;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  section[aria-labelledby="hero-brand"] > .relative.z-\[15\] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 15;
+    width: 72%;
+    height: min(52svh, 410px);
+    min-height: 0;
   }
 
   .lanyard-idle-sway {
-    transform-origin: 50% 8%;
+    transform-origin: 28% 6%;
   }
 
   .palm-hint-icon {
-    font-size: 1.65rem;
+    font-size: 1.05rem;
   }
 
-  /* Hero declutter — keep brand, CTAs, ticket, music, lanyard */
+  .id-card-drag-hint .drag-hint-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+  }
+
+  section[aria-labelledby="hero-brand"] > .relative.z-20 {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    max-width: none;
+    padding: 4.35rem 0.55rem 0.35rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .hero-stack {
+    display: block;
+    position: relative;
+    height: 100%;
+    gap: 0;
+  }
+
   section[aria-labelledby="hero-brand"] [data-hero-plant],
-  section[aria-labelledby="hero-brand"] [data-hero-terminal],
   section[aria-labelledby="hero-brand"] [data-hero-desk],
   section[aria-labelledby="hero-brand"] [data-hero-mood] {
+    display: block !important;
+  }
+
+  section[aria-labelledby="hero-brand"] .hero-music {
     display: none !important;
   }
 
+  section[aria-labelledby="hero-brand"] [data-hero-plant] {
+    position: absolute;
+    left: 24%;
+    top: 21.5%;
+    z-index: 24;
+    width: 70px !important;
+    padding-left: 0;
+  }
+
+  section[aria-labelledby="hero-brand"] [data-hero-mood] {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.1rem;
+    z-index: 18;
+    transform-origin: top right;
+  }
+
+  section[aria-labelledby="hero-brand"] [data-hero-mood] .mood-board {
+    width: 200px !important;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__card--ig {
+    padding: 0.16rem 0.16rem 0.26rem;
+    border-radius: 0.62rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__ig-media {
+    border-radius: 0.42rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__ig-stats {
+    margin-top: 0.2rem;
+    gap: 0.32rem;
+    font-size: 0.48rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__ig-stats svg {
+    width: 0.66rem;
+    height: 0.66rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__card--brand {
+    border-width: 1.5px;
+    border-radius: 0.72rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__brand-copy {
+    padding: 0.42rem 0.38rem 0.2rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__brand-media {
+    margin: 0 0.2rem 0.2rem;
+    border-radius: 0.42rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__card--create {
+    padding: 0.14rem;
+    border-radius: 0.64rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .mood-board__create-media {
+    border-radius: 0.46rem;
+  }
+
+  section[aria-labelledby="hero-brand"] .hero-brand-block {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 30;
+    width: min(352px, 90vw);
+    max-width: none;
+    transform: translate(-50%, -50%);
+  }
+
+  section[aria-labelledby="hero-brand"] .hero-brand-block h1 {
+    gap: 0;
+  }
+
+  section[aria-labelledby="hero-brand"] .hero-brand-block p:first-of-type {
+    margin-top: 0.45rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+
+  section[aria-labelledby="hero-brand"] .hero-brand-block p:nth-of-type(2) {
+    margin-top: 0.4rem;
+    max-width: 19.5rem;
+    padding-inline: 0.35rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  section[aria-labelledby="hero-brand"] .hero-folder {
+    position: absolute;
+    left: -0.15rem;
+    bottom: 18.4%;
+    z-index: 28;
+    margin: 0;
+  }
+
+  section[aria-labelledby="hero-brand"] .hero-ticket,
   section[aria-labelledby="hero-brand"] .ticket-hero {
-    width: min(280px, 88vw) !important;
+    position: absolute;
+    left: 48%;
+    bottom: 0.8%;
+    z-index: 26;
+    width: min(232px, 60vw) !important;
+    margin: 0 0 0 calc(min(232px, 60vw) / -2);
+    scale: 1;
+    transform-origin: bottom center;
+  }
+
+  section[aria-labelledby="hero-brand"] .ticket-hero .text-\[1\.05rem\] {
+    margin-top: 0.2rem;
+    font-size: 0.78rem !important;
+    line-height: 1.08;
+  }
+
+  section[aria-labelledby="hero-brand"] .ticket-hero .text-\[10px\] {
+    margin-top: 0.28rem;
+    font-size: 8px;
+  }
+
+  section[aria-labelledby="hero-brand"] [data-hero-desk] {
+    position: absolute;
+    right: 0.15rem;
+    bottom: 18.4%;
+    z-index: 27;
+    width: 84px !important;
+  }
+
+  .id-card-drag-hint {
+    left: 4% !important;
+    right: auto;
+    top: 28% !important;
+  }
+
+  @media (max-width: 379px) {
+    section[aria-labelledby="hero-brand"] [data-hero-mood] .mood-board {
+      width: 182px !important;
+    }
+  }
+
+  @media (max-height: 740px) {
+    section[aria-labelledby="hero-brand"] [data-hero-mood] {
+      top: 0.35rem;
+    }
+
+    section[aria-labelledby="hero-brand"] [data-hero-plant] {
+      top: 20.5%;
+    }
+
+    section[aria-labelledby="hero-brand"] .hero-brand-block {
+      top: 51.5%;
+    }
+
+    section[aria-labelledby="hero-brand"] .hero-brand-block p:nth-of-type(2) {
+      font-size: 0.68rem;
+    }
+
+    section[aria-labelledby="hero-brand"] [data-hero-mood] .mood-board {
+      width: 176px !important;
+    }
+
+    section[aria-labelledby="hero-brand"] .hero-folder,
+    section[aria-labelledby="hero-brand"] [data-hero-desk] {
+      bottom: 18.8%;
+    }
+  }
+
+  .brand-trust__inner {
+    padding-top: 1.6rem !important;
+    padding-bottom: 0.7rem !important;
+  }
+
+  .brand-trust__meta {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    margin-top: 0.55rem;
+    padding-inline: 1rem;
+    text-align: center;
+  }
+
+  .brand-trust__meta-item {
+    width: 100%;
+    text-align: center;
+    letter-spacing: 0.12em;
+  }
+
+  .press-print-shell {
+    padding-top: 0.85rem !important;
+    padding-bottom: 1.4rem !important;
+  }
+
+  .press-print-stage {
+    display: block;
+  }
+
+  .press-print-note {
+    display: none;
+  }
+
+  .focus-word {
+    font-size: clamp(1.45rem, 7.2vw, 2rem);
+  }
+
+  .brand-focus .focus-container {
+    max-width: 100%;
+    padding-inline: 0.25rem;
+  }
+
+  section,
+  footer {
+    scroll-margin-top: 5.25rem;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .btn-pill {
+    min-height: 44px;
+  }
+
+  .hero-brand-block .flex.flex-wrap {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    max-width: 100%;
+    margin-top: 0.55rem;
+    margin-inline: auto;
+    gap: 0.35rem;
+  }
+
+  .hero-brand-block .btn-pill {
+    flex: 0 0 auto;
+    min-height: 34px;
+    justify-content: center;
+    padding-inline: 0.62rem;
+    padding-block: 0.38rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+
+  #creatives .sticky {
+    overflow: visible !important;
+    padding-top: 4.5rem;
+  }
+
+  #creatives .sticky > .relative.z-10 {
+    padding-top: 0.5rem !important;
   }
 
   /* Live reel / carousel section IDs (was #orbit / #reel) */
@@ -87,12 +388,12 @@
   .stelora-breaker__shell {
     width: 100%;
     max-height: none;
-    min-height: 420px;
+    min-height: 460px;
     border-radius: 1.1rem;
   }
 
   .stelora-breaker__stage {
-    min-height: 300px;
+    min-height: 340px;
   }
 
   .stelora-breaker__canvas {
@@ -105,11 +406,11 @@
     padding: 0.4rem 0.65rem 0.5rem;
   }
 
-  /* Press print — keep aspect, avoid crushing */
+  /* Press print — portrait crumpled page, sized to the sheet */
   .press-print-crumple.paper-crumple {
-    height: auto !important;
-    aspect-ratio: 1180 / 660;
-    max-height: min(52svh, 420px);
+    height: min(74svh, calc((100vw - 5rem) * 1420 / 780 + 3.4rem)) !important;
+    aspect-ratio: auto;
+    max-height: none;
   }
 
   /* Services passage hero — shorter on phone */
@@ -136,11 +437,11 @@
 
 @media (max-width: 480px) {
   .stelora-breaker__shell {
-    min-height: 380px;
+    min-height: 440px;
   }
 
   .stelora-breaker__stage {
-    min-height: 260px;
+    min-height: 320px;
   }
 }
 
@@ -195,6 +496,11 @@
 }
 
 @media (min-width: 820px) and (max-height: 900px) {
+  section[aria-labelledby="hero-brand"] [data-hero-plant] {
+    top: 0.4% !important;
+    width: 148px !important;
+  }
+
   .hero-desk-collage {
     max-height: 168px;
   }

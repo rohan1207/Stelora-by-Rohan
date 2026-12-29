@@ -29,14 +29,14 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 819px) {
   .press-print-stage {
     padding-inline: 0.25rem;
   }
 
   .press-print-crumple.paper-crumple {
-    height: auto !important;
-    aspect-ratio: 1180 / 660;
-    max-height: min(52svh, 420px);
+    height: min(74svh, calc((100vw - 5rem) * 1420 / 780 + 3.4rem)) !important;
+    aspect-ratio: auto;
+    max-height: none;
   }
 }

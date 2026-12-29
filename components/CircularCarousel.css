@@ -141,6 +141,29 @@
   }
 }
 
+/* Keep the active frame name clear of the front card */
+.circular-reel__stage .circular-carousel__caption {
+  bottom: 0;
+}
+
+@media (max-width: 819px) {
+  .circular-reel__stage {
+    flex: none;
+    height: min(64svh, 540px);
+    min-height: 440px;
+    padding-bottom: 3.6rem;
+  }
+
+  .circular-reel__stage .circular-carousel__caption {
+    bottom: 6px;
+  }
+
+  .circular-carousel__title {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+}
+
 .circular-carousel__caption {
   position: absolute;
   left: 0;
@@ -154,7 +177,7 @@
   color: #1a307b;
   text-align: center;
   pointer-events: none;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   animation: circular-carousel-reveal 900ms ease both;
 }
 

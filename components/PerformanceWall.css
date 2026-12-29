@@ -31,7 +31,7 @@
 
 .perf-wall__title {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.9rem, 4.6vw, 3.1rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -42,7 +42,7 @@
 .perf-wall__sub {
   margin: 1.05rem auto 0;
   max-width: 30rem;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--pw-muted);
@@ -195,7 +195,7 @@
 }
 
 .perf-wall__brand span {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.22em;

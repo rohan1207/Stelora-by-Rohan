@@ -39,7 +39,7 @@ export default function BounceBack() {
             scale={1.04}
             returnAfter={0.2}
             duration={2}
-            className="font-display text-[clamp(2.3rem,8.4vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.04em] text-[var(--stelora-cream)]"
+            className="font-display text-[clamp(2.2rem,7.6vw,5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-[var(--stelora-cream)]"
           />
         </motion.div>
 

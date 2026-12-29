@@ -9,7 +9,6 @@ export default function BrandTrustStrip() {
 
   return (
     <section className="brand-trust" aria-label="Brands that trust us">
-      <div className="brand-trust__glow" aria-hidden />
       <div className="brand-trust__inner">
         <div className="brand-trust__head">
           <SectionSticker center>Portfolio</SectionSticker>

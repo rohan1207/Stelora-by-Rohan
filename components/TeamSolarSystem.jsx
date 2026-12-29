@@ -8,10 +8,10 @@ const ORBIT_LAYOUT = [
   { radius: 56, duration: 62 },
 ];
 
+/* Two synchronized rings keep every avatar separate on narrow screens. */
 const ORBIT_LAYOUT_MOBILE = [
-  { radius: 22, duration: 32 },
-  { radius: 34, duration: 46 },
-  { radius: 44, duration: 62 },
+  { radius: 25, duration: 48 },
+  { radius: 42.5, duration: 48 },
 ];
 
 function initials(name) {
@@ -101,7 +101,7 @@ export default function TeamSolarSystem() {
   const [compactOrbits, setCompactOrbits] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 720px)");
+    const mq = window.matchMedia("(max-width: 819px)");
     const sync = () => setCompactOrbits(mq.matches);
     sync();
     mq.addEventListener?.("change", sync);
@@ -118,8 +118,10 @@ export default function TeamSolarSystem() {
 
     const rest = TEAM.filter((m) => m !== founder);
     const buckets = orbitLayout.map(() => []);
+    const innerCount = Math.floor(rest.length * 0.4);
     rest.forEach((member, index) => {
-      buckets[index % buckets.length].push(member);
+      const bucket = compactOrbits ? (index < innerCount ? 0 : 1) : index % buckets.length;
+      buckets[bucket].push(member);
     });
 
     const orbitPlanets = buckets.flatMap((members, orbitIndex) => {
@@ -131,7 +133,7 @@ export default function TeamSolarSystem() {
         orbitIndex,
         radius: layout.radius,
         duration: layout.duration,
-        startAngle: (360 / count) * memberIndex + orbitIndex * 18,
+        startAngle: (360 / count) * memberIndex + orbitIndex * (compactOrbits ? 30 : 18),
       }));
     });
 
@@ -150,7 +152,7 @@ export default function TeamSolarSystem() {
           `${p.role} at Stelora — helping brands grow through craft, clarity, and consistency.`,
       })),
     };
-  }, [orbitLayout]);
+  }, [orbitLayout, compactOrbits]);
 
   const activeMember = useMemo(() => {
     if (!activeId) return null;

@@ -56,7 +56,8 @@ export default function StayOnHome() {
           return;
         }
         const path = url.pathname.replace(/\/$/, "") || "/";
-        if (!ALLOWED_PATHS.has(path)) {
+        const isCaseStudyDetail = /^\/case-studies\/[^/]+$/.test(path);
+        if (!ALLOWED_PATHS.has(path) && !isCaseStudyDetail) {
           event.preventDefault();
         }
       } catch {

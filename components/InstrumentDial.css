@@ -32,7 +32,7 @@
 }
 
 .instr-dials__accent {
-  font-style: italic;
+  font-style: normal;
   color: #1a307b;
 }
 
@@ -98,7 +98,7 @@
 }
 
 .instr-dial__value {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.45rem, 3.6vw, 1.95rem);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -120,7 +120,7 @@
   z-index: 1;
   margin-top: -0.15rem;
   max-width: 12ch;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -138,7 +138,7 @@
 .instr-dial__label {
   max-width: none;
   margin-top: 0.6rem;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -148,7 +148,7 @@
 .instr-dial__note {
   max-width: 19ch;
   margin-top: 0.3rem;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.45;

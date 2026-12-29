@@ -156,7 +156,7 @@ function drawHashtagSticker(ctx, x, y, rot, label) {
     roundRect(ctx, -48, -20, 96, 40, 20);
     ctx.stroke();
     ctx.fillStyle = "#1a307b";
-    ctx.font = '700 18px "Space Grotesk", sans-serif';
+    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(label, 0, 1);
@@ -341,42 +341,131 @@ function paintWrinkles(ctx, w, h) {
   ctx.fillRect(0, 0, w, h);
 }
 
-async function buildFounderPage() {
+const PHONE_PAGE_W = 780;
+const PHONE_PAGE_H = 1420;
+
+async function paintPhoneFounderCopy(ctx, pageW, pageH) {
+  const display = '"Plus Jakarta Sans", "Inter", sans-serif';
+  const body = '"Inter", system-ui, sans-serif';
+  const ink = "#2a2218";
+  const muted = "rgba(107, 85, 56, 0.9)";
+  const navy = "#1a307b";
+  const textLeft = 58;
+  const textMaxW = pageW - 116;
+
+  const photoW = 210;
+  const photoH = 260;
+  const photoX = (pageW - photoW) / 2;
+  const photoY = 148;
+
+  try {
+    const img = await loadImage("/founder.jpeg");
+    ctx.save();
+    ctx.translate(photoX + photoW / 2, photoY + photoH / 2);
+    ctx.rotate((-2.5 * Math.PI) / 180);
+    ctx.fillStyle = "#f7f1e4";
+    ctx.shadowColor = "rgba(42, 34, 24, 0.2)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 7;
+    ctx.fillRect(-photoW / 2 - 12, -photoH / 2 - 12, photoW + 24, photoH + 46);
+    ctx.shadowColor = "transparent";
+    ctx.drawImage(img, -photoW / 2, -photoH / 2, photoW, photoH);
+    ctx.fillStyle = "#5a4a36";
+    ctx.font = `600 18px ${display}`;
+    ctx.textAlign = "center";
+    ctx.fillText("DIVYA CHAUHAN", 0, photoH / 2 + 30);
+    ctx.restore();
+  } catch {
+    ctx.fillStyle = "#ddd4c4";
+    ctx.fillRect(photoX, photoY, photoW, photoH);
+  }
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = muted;
+  ctx.font = `700 22px ${display}`;
+  ctx.fillText("A NOTE FROM THE FOUNDER", pageW / 2, 86);
+
+  ctx.textAlign = "left";
+  let y = photoY + photoH + 86;
+  ctx.fillStyle = navy;
+  ctx.font = `700 42px ${display}`;
+  const titleLines = wrapLines(ctx, "Marketing should make sense to the business behind the brand.", textMaxW);
+  for (const line of titleLines) {
+    ctx.fillText(line, textLeft, y);
+    y += 50;
+  }
+  y += 22;
+
+  const paragraphs = [
+    "A beautiful campaign is important, but so is the thinking behind it, the customer it is meant for and the decision it helps someone make.",
+    "Every brand needs its own voice and its own approach. We combine creative thinking with practical execution and take responsibility for the work we put into the world.",
+  ];
+  ctx.fillStyle = ink;
+  ctx.font = `400 32px ${body}`;
+  for (const para of paragraphs) {
+    const lines = wrapLines(ctx, para, textMaxW);
+    for (const line of lines) {
+      ctx.fillText(line, textLeft, y);
+      y += 42;
+    }
+    y += 20;
+  }
+
+  const signY = Math.min(y + 16, pageH - 168);
+  ctx.fillStyle = navy;
+  ctx.font = `700 26px ${display}`;
+  ctx.fillText("— Divya Chauhan", textLeft, signY);
+  ctx.fillStyle = muted;
+  ctx.font = `500 22px ${body}`;
+  ctx.fillText("Founder, Stelora Media", textLeft + 2, signY + 34);
+
+  drawWashiTape(ctx, 54, 36, 108, 22, -24, "#1a307b");
+  drawWashiTape(ctx, pageW - 150, 42, 104, 20, 18, "#c45c5c");
+  drawWashiTape(ctx, pageW * 0.42, pageH - 52, 140, 18, -4, "#e8a23a");
+  drawCameraSticker(ctx, 72, photoY + 36, -12);
+  drawStarSticker(ctx, pageW - 78, photoY + 78, 14);
+  drawMegaphoneSticker(ctx, 88, pageH - 128, 8);
+  drawHeartSticker(ctx, pageW - 86, pageH - 140, -10);
+}
+
+async function buildFounderPage(phone = false) {
   await document.fonts.ready.catch(() => {});
 
+  const pageW = phone ? PHONE_PAGE_W : PAGE_W;
+  const pageH = phone ? PHONE_PAGE_H : PAGE_H;
   const canvas = document.createElement("canvas");
-  canvas.width = PAGE_W;
-  canvas.height = PAGE_H;
+  canvas.width = pageW;
+  canvas.height = pageH;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
   // Transparent outside the tear so PaperCrumple shows soft edges
-  ctx.clearRect(0, 0, PAGE_W, PAGE_H);
+  ctx.clearRect(0, 0, pageW, pageH);
 
   // Soft drop under the torn sheet
-  buildTornPath(ctx, PAGE_W, PAGE_H, 11, 5.2, 13);
+  buildTornPath(ctx, pageW, pageH, 11, 5.2, 13);
   ctx.fillStyle = "rgba(60, 45, 28, 0.1)";
   ctx.fill();
 
-  buildTornPath(ctx, PAGE_W, PAGE_H, 10, 5.5, 14);
+  buildTornPath(ctx, pageW, pageH, 10, 5.5, 14);
   ctx.save();
   ctx.clip();
 
   // Paper base
-  const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
+  const grad = ctx.createLinearGradient(0, 0, pageW, pageH);
   grad.addColorStop(0, "#f7efdc");
   grad.addColorStop(0.4, "#efe0c4");
   grad.addColorStop(1, "#e2cda8");
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+  ctx.fillRect(0, 0, pageW, pageH);
 
   // Fiber / age spots
   for (let i = 0; i < 50; i++) {
     ctx.fillStyle = `rgba(110, 85, 50, ${0.012 + Math.random() * 0.03})`;
     ctx.beginPath();
     ctx.ellipse(
-      Math.random() * PAGE_W,
-      Math.random() * PAGE_H,
+      Math.random() * pageW,
+      Math.random() * pageH,
       12 + Math.random() * 55,
       8 + Math.random() * 36,
       Math.random(),
@@ -386,10 +475,10 @@ async function buildFounderPage() {
     ctx.fill();
   }
 
-  paintWrinkles(ctx, PAGE_W, PAGE_H);
+  paintWrinkles(ctx, pageW, pageH);
 
   // Slightly darker fibrous rim (inside clip)
-  buildTornPath(ctx, PAGE_W, PAGE_H, 10, 5.5, 14);
+  buildTornPath(ctx, pageW, pageH, 10, 5.5, 14);
   ctx.strokeStyle = "rgba(90, 70, 40, 0.28)";
   ctx.lineWidth = 2.2;
   ctx.stroke();
@@ -397,7 +486,14 @@ async function buildFounderPage() {
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  const hand = '"Caveat", "Segoe Script", cursive';
+  if (phone) {
+    await paintPhoneFounderCopy(ctx, pageW, pageH);
+    ctx.restore();
+    return canvas.toDataURL("image/png");
+  }
+
+  const display = '"Plus Jakarta Sans", "Inter", sans-serif';
+  const body = '"Inter", system-ui, sans-serif';
   const ink = "#2a2218";
   const muted = "rgba(107, 85, 56, 0.9)";
   const navy = "#1a307b";
@@ -426,9 +522,9 @@ async function buildFounderPage() {
     ctx.shadowColor = "transparent";
     ctx.drawImage(img, -photoW / 2, -photoH / 2, photoW, photoH);
     ctx.fillStyle = "#5a4a36";
-    ctx.font = `500 24px ${hand}`;
+    ctx.font = `600 14px ${display}`;
     ctx.textAlign = "center";
-    ctx.fillText("Divya Chauhan", 0, photoH / 2 + 28);
+    ctx.fillText("DIVYA CHAUHAN", 0, photoH / 2 + 26);
     ctx.restore();
     ctx.textAlign = "left";
   } catch {
@@ -440,16 +536,16 @@ async function buildFounderPage() {
   let y = textTop;
 
   ctx.fillStyle = muted;
-  ctx.font = `400 26px ${hand}`;
-  ctx.fillText("A note from the founder —", textLeft, y);
-  y += 44;
+  ctx.font = `700 13px ${display}`;
+  ctx.fillText("A NOTE FROM THE FOUNDER", textLeft, y);
+  y += 46;
 
   ctx.fillStyle = navy;
-  ctx.font = `700 38px ${hand}`;
+  ctx.font = `700 34px ${display}`;
   ctx.fillText("Marketing should make sense", textLeft, y);
   y += 42;
   ctx.fillText("to the business behind the brand.", textLeft, y);
-  y += 50;
+  y += 52;
 
   // Founder draft from the client content pack (About → note from Divya Chauhan)
   const paragraphs = [
@@ -458,8 +554,8 @@ async function buildFounderPage() {
   ];
 
   ctx.fillStyle = ink;
-  ctx.font = `500 28px ${hand}`;
-  const lineH = 35;
+  ctx.font = `400 19px ${body}`;
+  const lineH = 30;
   for (const para of paragraphs) {
     const lines = wrapLines(ctx, para, textMaxW);
     for (const line of lines) {
@@ -467,16 +563,16 @@ async function buildFounderPage() {
       ctx.fillText(line, textLeft, y);
       y += lineH;
     }
-    y += 14;
+    y += 16;
   }
 
-  const signY = Math.min(y + 26, PAGE_H - 74);
+  const signY = Math.min(y + 28, PAGE_H - 74);
   ctx.fillStyle = navy;
-  ctx.font = `600 32px ${hand}`;
+  ctx.font = `700 17px ${display}`;
   ctx.fillText("— Divya Chauhan", textLeft, signY);
   ctx.fillStyle = muted;
-  ctx.font = `400 22px ${hand}`;
-  ctx.fillText("Founder, Stelora Media", textLeft + 4, signY + 28);
+  ctx.font = `500 14px ${body}`;
+  ctx.fillText("Founder, Stelora Media", textLeft + 2, signY + 24);
 
   // Light tape only on outer corners — keep left margin clear of clutter
   drawWashiTape(ctx, 78, 44, 100, 20, -26, "#1a307b");
@@ -503,19 +599,28 @@ async function buildFounderPage() {
 
 export default function PressPrint() {
   const [src, setSrc] = useState(null);
+  const [phonePage, setPhonePage] = useState(false);
   const [scrollCrumple, setScrollCrumple] = useState(1);
   const stageRef = useRef(null);
   const rafRef = useRef(0);
 
   useEffect(() => {
+    const sync = () => setPhonePage(window.innerWidth < 820);
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, []);
+
+  useEffect(() => {
     let alive = true;
-    buildFounderPage().then((url) => {
+    setSrc(null);
+    buildFounderPage(phonePage).then((url) => {
       if (alive && url) setSrc(url);
     });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [phonePage]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -555,7 +660,7 @@ export default function PressPrint() {
       className="relative overflow-hidden"
       aria-labelledby="scrap-heading"
     >
-      <div className="mx-auto max-w-7xl px-3 py-12 md:px-6 md:py-20">
+      <div className="press-print-shell mx-auto max-w-7xl px-3 py-12 md:px-6 md:py-20">
         <h2 id="scrap-heading" className="sr-only">
           A note from Divya Chauhan
         </h2>
@@ -566,9 +671,9 @@ export default function PressPrint() {
               <PaperCrumple
                 src={src}
                 alt="A scrapbook page from Divya Chauhan with her portrait and stickers"
-                width={1180}
-                height={660}
-                sceneHeight={680}
+                width={phonePage ? 780 : 1180}
+                height={phonePage ? 1420 : 660}
+                sceneHeight={phonePage ? 640 : 680}
                 imageFit="contain"
                 releaseBehavior="creased"
                 crumpleAmount={0.92}

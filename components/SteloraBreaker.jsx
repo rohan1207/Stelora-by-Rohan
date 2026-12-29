@@ -98,7 +98,7 @@ function drawBevelBlock(ctx, x, y, w, h, pack) {
 
 /** Dense 3-row grid — random color blobs (not solid columns/rows). */
 function buildBricks(cw, ch) {
-  const cols = 14;
+  const cols = cw < 420 ? 9 : 14;
   const rows = 3;
   const gap = 4;
   const sidePad = PAD_X;
@@ -530,7 +530,7 @@ export default function SteloraBreaker() {
         pathRoundRect(ctx, px - pw / 2, py, pw, ph, 10);
         ctx.fill();
         ctx.fillStyle = "#fff4e0";
-        ctx.font = '700 11px "Space Grotesk", sans-serif';
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("STELORA", px, py + ph / 2);
@@ -549,7 +549,7 @@ export default function SteloraBreaker() {
       ctx.stroke();
 
       const tag = "brands";
-      ctx.font = '700 14px "Space Grotesk", sans-serif';
+      ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
       const tagW = ctx.measureText(tag).width;
       const padX = 11;
       const padY = 5;
@@ -613,7 +613,7 @@ export default function SteloraBreaker() {
         ctx.globalAlpha = alpha;
         ctx.translate(p.x, p.y);
         ctx.scale(scale, scale);
-        ctx.font = '700 20px "Space Grotesk", sans-serif';
+        ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         // soft glow ring (game reward style — no pill)

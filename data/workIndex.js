@@ -30,6 +30,150 @@ const LIMITED_COPY = {
   },
 };
 
+/** Verified project visuals only: client creatives, official brand photos, or real logos. */
+const WORK_IMAGES = {
+  "catch-a-trip": {
+    image: "/content/projects/catch-a-trip-dubai.webp",
+    imageMode: "cover",
+    imageAlt: "Dubai destination photograph published by Catch A Trip",
+  },
+  "the-arboreal-resort": {
+    image: "/content/projects/arboreal-hero.jpg",
+    imageMode: "cover",
+    imageAlt: "Forest waterfall at The Arboreal Resort",
+  },
+  "deham-naturecure": {
+    image: "/content/projects/deham-photo.webp",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "Yoga practice at Deham Naturecure",
+  },
+  "taurus-group": {
+    image: "/content/projects/taurus-logo.png",
+    imageMode: "logo",
+    imageTone: "dark",
+    imageAlt: "Taurus Group logo",
+  },
+  exaltride: {
+    image: "/content/brands/clear/exaltride.png",
+    imageMode: "logo",
+    imageAlt: "ExaltRide logo",
+  },
+  bodyguard: {
+    image: "/content/projects/exaltride-banner.png",
+    imageMode: "cover",
+    imageAlt: "BODYGUARD dashcam campaign by ExaltRide",
+  },
+  "house-of-seya": {
+    image: "/content/projects/seya-necklace.jpg",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "House of Seya diamond necklace",
+  },
+  codingzen: {
+    image: "/content/creatives/codingzen.jpg",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "CodingZen social creative",
+  },
+  "my-notice-track": {
+    image: "/content/brands/my-notice-track-stacked.png",
+    imageMode: "logo",
+    imageAlt: "My Notice Track logo",
+  },
+  "azzir-events-azee": {
+    image: "/content/projects/azzir-nye.webp",
+    imageMode: "cover",
+    imageAlt: "Azzir New Year's Eve party banner",
+  },
+  goosefits: {
+    image: "/content/projects/goosefits-g1.webp",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "Goosefits motorcycle handlebar risers",
+  },
+  "carnation-interio": {
+    image: "/content/projects/carnation-interior.jpg",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "Interior designed by Carnation Interio",
+  },
+  "deepcrafts-studio": {
+    image: "/content/projects/deepcraft-work.png",
+    imageMode: "cover",
+    imageAlt: "Tattoo work by Deep Crafts Studio",
+  },
+  "amaraa-journeyys": {
+    image: "/content/projects/amaraa-hero.webp",
+    imageMode: "cover",
+    imageAlt: "Mountain landscape from the Amaraa Journeyys site",
+  },
+  "label-pearl-lotus": {
+    image: "/content/globe/frame-042.png",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "Heritage shirts collection by Label Pearl and Lotus",
+  },
+  "pride-world-city-marathon": {
+    image: "/content/projects/pride-logo.jpg",
+    imageMode: "logo",
+    imageAlt: "Pride World City logo",
+  },
+  "dp-white-banddhan": {
+    image: "/content/projects/dp-white-creative.jpg",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "DP White Banddhan paint creative",
+  },
+  proprise: {
+    image: "/content/projects/proprise-property.jpg",
+    imageMode: "cover",
+    imageAlt: "Residential property listed by Proprise",
+  },
+  "moto-fusion": {
+    image: "/content/projects/moto-logo.png",
+    imageMode: "logo",
+    imageAlt: "Moto Fusion logo",
+  },
+  pearlica: {
+    image: "/content/projects/pearlica-banner.png",
+    imageMode: "cover",
+    imageAlt: "Pearlica sterling silver earrings",
+  },
+  revono: {
+    image: "/content/projects/revono-identity.jpg",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "Revono identity campaign still",
+  },
+  digestaveda: {
+    image: "/content/projects/digestaveda-product.png",
+    imageMode: "logo",
+    imageAlt: "Digestaveda natural digestive powder pack",
+  },
+  "brownie-cottage": {
+    image: "/content/globe/extra-brownie-caught.jpg",
+    imageMode: "cover",
+    imageFit: "contain",
+    imageAlt: "Brownie Cottage social creative",
+  },
+  "cheese-quake-co": {
+    image: "/content/brands/cheese-quake-mark.png",
+    imageMode: "logo",
+    imageAlt: "Cheese Quakes and Co. mark",
+  },
+  "between-the-walls": {
+    image: "/content/projects/btw-meeting.avif",
+    imageMode: "cover",
+    imageAlt: "Meeting room interior by Between The Walls",
+  },
+  "akind-beauty": {
+    image: "/content/projects/akind-product.jpg",
+    imageMode: "logo",
+    imageAlt: "Akind On Cloud Nine moisturiser",
+  },
+};
+
 const PRACTICE_META = {
   Social: {
     id: "social",
@@ -81,6 +225,7 @@ for (const p of projects) {
     deliverables: (p.deliverables || []).map(capitalise),
     caseStudy: p.caseStudy || null,
     kind: "project",
+    ...(WORK_IMAGES[p.slug] || {}),
   };
 }
 
@@ -93,6 +238,7 @@ for (const l of limited) {
     ...copy,
     caseStudy: null,
     kind: "limited",
+    ...(WORK_IMAGES[l.slug] || {}),
   };
 }
 

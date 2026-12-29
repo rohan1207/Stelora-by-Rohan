@@ -65,7 +65,7 @@ export default function Footer() {
             <h2 id="footer-heading" className="sr-only">
               Ready to discuss your next project?
             </h2>
-            <div className="relative w-full max-w-[18ch] md:max-w-none">
+            <div className="relative w-full max-w-none">
               <div className="md:hidden">
                 <p className="font-display text-[clamp(1.85rem,9vw,2.6rem)] font-bold leading-[0.95] tracking-[-0.035em] text-stelora-navy">
                   READY TO DISCUSS
@@ -88,7 +88,7 @@ export default function Footer() {
                   >
                   <TechText
                     text="READY TO DISCUSS"
-                    fontFamily='"Space Grotesk", sans-serif'
+                    fontFamily='"Plus Jakarta Sans", sans-serif'
                     fontWeight={700}
                     fontSize={96}
                     letterSpacing={-0.035}
@@ -124,7 +124,7 @@ export default function Footer() {
                   >
                   <TechText
                     text="YOUR NEXT PROJECT?"
-                    fontFamily='"Space Grotesk", sans-serif'
+                    fontFamily='"Plus Jakarta Sans", sans-serif'
                     fontWeight={700}
                     fontSize={96}
                     letterSpacing={-0.035}

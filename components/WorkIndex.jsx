@@ -44,16 +44,30 @@ function recordCta(record) {
 
 function FileCover({ record, fileNo, practiceLabel }) {
   const tone = toneFor(record.slug);
+  const hasImage = Boolean(record.image);
+  const mode = record.imageMode === "logo" ? "logo" : "cover";
+  const toneName = record.imageTone === "dark" ? "dark" : "light";
   return (
     <div
-      className="wi-cover"
-      style={{ "--wi-cover-bg": tone.bg, "--wi-cover-ink": tone.ink, "--wi-cover-line": tone.line }}
+      className={`wi-cover${hasImage ? " wi-cover--media" : ""}${hasImage ? ` wi-cover--${mode}` : ""}${
+        hasImage && mode === "logo" ? ` wi-cover--${toneName}` : ""
+      }${hasImage && record.imageFit === "contain" ? " wi-cover--contain" : ""}`}
+      style={
+        hasImage
+          ? undefined
+          : { "--wi-cover-bg": tone.bg, "--wi-cover-ink": tone.ink, "--wi-cover-line": tone.line }
+      }
     >
+      {hasImage ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="wi-cover__img" src={record.image} alt={record.imageAlt || record.name} />
+      ) : (
+        <span className="wi-cover__mono" aria-hidden>
+          {initials(record.name)}
+        </span>
+      )}
       <span className="wi-cover__tab">
         File {fileNo} · {practiceLabel}
-      </span>
-      <span className="wi-cover__mono" aria-hidden>
-        {initials(record.name)}
       </span>
       <span className="wi-cover__industry">{record.industry}</span>
       {record.caseStudy ? <span className="wi-cover__stamp">Case study</span> : null}
@@ -264,6 +278,11 @@ export default function WorkIndex() {
                         {/* Inline details — phones / tablets only */}
                         {active ? (
                           <div className="wi-row__details">
+                            <FileCover
+                              record={r}
+                              fileNo={String(i + 1).padStart(2, "0")}
+                              practiceLabel={practice.label}
+                            />
                             <p className="wi-row__title">{r.title}</p>
                             <p className="wi-row__summary">{r.summary}</p>
                             <Deliverables items={r.deliverables} max={3} />

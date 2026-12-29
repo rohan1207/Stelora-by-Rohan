@@ -12,7 +12,6 @@ import "@/components/BrandFocus.css";
 import "@/components/BounceBack.css";
 import "@/components/KineticMarquee.css";
 import "@/components/ContactSheet.css";
-import "@/components/LensScale.css";
 import "@/components/SelectedCases.css";
 import "@/components/BrandMixer.css";
 import "@/components/FaqDesk.css";
@@ -51,6 +50,7 @@ import "@/components/MoodCollage.css";
 import "@/components/ServicesPractice.css";
 import "@/components/TestimonialsPage.css";
 import "@/components/CaseStudiesPage.css";
+import "@/styles/inner-mobile.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import StayOnHome from "@/components/StayOnHome";
 

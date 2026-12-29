@@ -31,7 +31,7 @@
 .cs-hero__title {
   margin: 0.2rem 0 0;
   max-width: 12ch;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 700;
   line-height: 1.05;
@@ -40,8 +40,8 @@
 }
 
 .cs-hero__accent {
-  font-family: var(--font-hand), "Caveat", cursive;
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -49,7 +49,7 @@
 .cs-hero__body {
   margin: 1.05rem 0 0;
   max-width: 38ch;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: clamp(0.92rem, 1.5vw, 1.05rem);
   line-height: 1.65;
   color: #5c6480;
@@ -61,7 +61,7 @@
   gap: 0.75rem;
   margin-top: 1.35rem;
   text-decoration: none;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -148,7 +148,7 @@
   border: 0;
   background: transparent;
   color: #5c6480;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -192,7 +192,7 @@
 .cs-empty {
   margin: 0;
   text-align: center;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   color: #5c6480;
   padding: 2rem 0;
 }
@@ -265,7 +265,7 @@
   padding: 0.4rem 0.7rem;
   border-radius: 0.45rem;
   background: rgba(255, 248, 239, 0.92);
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -291,7 +291,7 @@
 
 .cs-row__kicker {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -302,7 +302,7 @@
 .cs-row__title {
   margin: 0.55rem 0 0;
   max-width: 16ch;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.55rem, 3.2vw, 2.15rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -313,7 +313,7 @@
 .cs-row__summary {
   margin: 0.85rem 0 0;
   max-width: 42ch;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.95rem;
   line-height: 1.65;
   color: #5c6480;
@@ -353,7 +353,7 @@
 }
 
 .cs-row__outcomes span:last-child {
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.35;
@@ -371,7 +371,7 @@
   background: #1a307b;
   color: #fff4e0;
   text-decoration: none;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -424,7 +424,7 @@
 .cs-cta__left h2 {
   margin: 0;
   max-width: 16ch;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.65rem, 3.4vw, 2.45rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -432,8 +432,8 @@
 }
 
 .cs-cta__left em {
-  font-family: var(--font-hand), "Caveat", cursive;
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
   font-weight: 600;
 }
 
@@ -452,7 +452,7 @@
 
 .cs-cta__right p {
   margin: 0;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.92rem;
   color: rgba(255, 248, 239, 0.88);
 }
@@ -468,7 +468,7 @@
   background: #fff4e0;
   color: #1a307b;
   text-decoration: none;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -508,7 +508,7 @@
   gap: 0.35rem;
   margin-bottom: 1.25rem;
   text-decoration: none;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -532,7 +532,7 @@
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   background: rgba(26, 48, 123, 0.08);
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   color: #1a307b;
@@ -604,7 +604,7 @@
 
 .cs-detail__section h2 {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.25rem, 2.5vw, 1.55rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -613,7 +613,7 @@
 
 .cs-detail__section h3 {
   margin: 1rem 0 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
   color: #1a307b;
@@ -621,7 +621,7 @@
 
 .cs-detail__section p {
   margin: 0.65rem 0 0;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.95rem;
   line-height: 1.7;
   color: #5c6480;

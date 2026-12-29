@@ -37,7 +37,7 @@
 
 .services-practice__kicker {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.26em;
@@ -47,7 +47,7 @@
 
 .services-practice__title {
   margin: 0.5rem 0 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.55rem, 3.2vw, 2.2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -57,7 +57,7 @@
 
 .services-practice__lede {
   margin: 0.85rem 0 0;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--stelora-muted);
@@ -131,7 +131,7 @@
   border-radius: 999px;
   background: rgba(255, 244, 224, 0.92);
   border: 1px solid rgba(26, 48, 123, 0.12);
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -145,7 +145,7 @@
 
 .sp-row__tag {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -155,7 +155,7 @@
 
 .sp-row__name {
   margin: 0.45rem 0 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -165,7 +165,7 @@
 
 .sp-row__summary {
   margin: 0.85rem 0 0;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.95rem;
   line-height: 1.65;
   color: var(--stelora-muted);
@@ -186,7 +186,7 @@
 
 .sp-pillar__title {
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -204,7 +204,7 @@
   position: relative;
   padding-left: 0.85rem;
   margin-top: 0.35rem;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--stelora-muted);
@@ -234,7 +234,7 @@
   border: 1px solid var(--stelora-line);
   background: rgba(255, 255, 255, 0.72);
   padding: 0.38rem 0.75rem;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.04em;

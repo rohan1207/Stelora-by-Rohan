@@ -21,8 +21,8 @@
 }
 
 .sc-head__accent {
-  font-family: var(--font-hand), "Caveat", cursive;
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
   font-weight: 600;
   font-size: 1.15em;
   color: var(--stelora-navy);
@@ -131,7 +131,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -139,7 +139,7 @@
 }
 
 .sc-card__count {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.95rem;
   letter-spacing: 0;
 }
@@ -161,7 +161,7 @@
 
 .sc-card__client {
   margin-top: 1.6rem;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(2.1rem, 4.2vw, 3.6rem);
   font-weight: 700;
   line-height: 0.98;
@@ -169,11 +169,12 @@
 }
 
 .sc-card__title {
-  margin-top: 0.55rem;
-  font-family: var(--font-hand), "Caveat", cursive;
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 600;
-  line-height: 1.15;
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
   color: var(--stelora-navy);
 }
 
@@ -224,7 +225,7 @@
 
 .sc-card__brief dd {
   margin-top: 0.5rem;
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.95rem;
   line-height: 1.55;
   opacity: 0.86;
@@ -240,7 +241,7 @@
   border-radius: 999px;
   background: var(--stelora-navy);
   color: var(--stelora-cream);
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.92rem;
   font-weight: 600;
   transition:
@@ -384,7 +385,7 @@
   background: rgba(11, 20, 51, 0.62);
   backdrop-filter: blur(8px);
   color: var(--stelora-cream);
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -424,7 +425,7 @@
     linear-gradient(rgba(255, 244, 224, 0.07) 1px, transparent 1px) 0 0 / 100% 2.75rem,
     linear-gradient(90deg, rgba(255, 244, 224, 0.07) 1px, transparent 1px) 0 0 / 2.75rem 100%,
     var(--stelora-night);
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(2.2rem, 4.4vw, 3.8rem);
   font-weight: 700;
   line-height: 1;
@@ -451,5 +452,285 @@
 @media (prefers-reduced-motion: reduce) {
   .sc-card__dot {
     animation: none;
+  }
+}
+
+/* Phone — compact image cards, same sticky stack */
+@media (max-width: 819px) {
+  .sc-inner {
+    padding: 3.1rem 0.9rem 2.6rem;
+  }
+
+  .sc-head {
+    margin-bottom: 1.35rem;
+  }
+
+  .sc-head__lede {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .sc-head__all {
+    min-height: 40px;
+    padding-inline: 1.15rem;
+  }
+
+  .sc-stack {
+    gap: 0.9rem;
+  }
+
+  .sc-slot {
+    position: sticky;
+    top: calc(4.65rem + var(--i) * 0.38rem);
+    padding-bottom: 6.5vh;
+  }
+
+  .sc-slot:last-child {
+    padding-bottom: 0;
+  }
+
+  .sc-card {
+    display: flex;
+    flex-direction: column;
+    height: min(29.5rem, calc(100svh - 8.6rem));
+    border-radius: 1.25rem;
+  }
+
+  .sc-card__visual {
+    order: -1;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0.5rem 0.5rem 0;
+    border-radius: 0.9rem;
+  }
+
+  .sc-card__body {
+    flex: 0 0 auto;
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .sc-card__meta {
+    gap: 0.35rem 0.5rem;
+    font-size: 0.62rem;
+  }
+
+  .sc-card__count {
+    font-size: 0.82rem;
+  }
+
+  .sc-card__pill {
+    padding: 0.18rem 0.5rem;
+  }
+
+  .sc-card__type,
+  .sc-card__brief,
+  .sc-card__focus {
+    display: none;
+  }
+
+  .sc-card__client {
+    margin-top: 0.45rem;
+    font-size: 1.55rem;
+    line-height: 1.02;
+  }
+
+  .sc-card__title {
+    margin-top: 0.28rem;
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+
+  .sc-card__cta {
+    margin-top: 0.75rem;
+    padding: 0.42rem 0.42rem 0.42rem 0.9rem;
+    font-size: 0.78rem;
+    gap: 0.5rem;
+  }
+
+  .sc-card__arrow {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .sc-vf {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .sc-vf--tl,
+  .sc-vf--tr {
+    top: 0.7rem;
+  }
+
+  .sc-vf--bl,
+  .sc-vf--br {
+    bottom: 0.7rem;
+  }
+
+  .sc-vf--tl,
+  .sc-vf--bl {
+    left: 0.7rem;
+  }
+
+  .sc-vf--tr,
+  .sc-vf--br {
+    right: 0.7rem;
+  }
+
+  .sc-poster {
+    padding: 1.2rem 1.3rem;
+    font-size: 1.7rem;
+    background-size: 100% 1.8rem, 1.8rem 100%, auto;
+  }
+}
+
+@media (max-width: 819px) and (prefers-reduced-motion: reduce) {
+  .sc-stack {
+    gap: 0.9rem;
+  }
+
+  .sc-slot {
+    position: static;
+    padding-bottom: 0;
+  }
+}
+
+/* Phone — compact image cards, same sticky stack */
+@media (max-width: 819px) {
+  .sc-inner {
+    padding: 3.1rem 0.9rem 2.6rem;
+  }
+
+  .sc-head {
+    margin-bottom: 1.35rem;
+  }
+
+  .sc-head__lede {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .sc-head__all {
+    min-height: 40px;
+    padding-inline: 1.15rem;
+  }
+
+  .sc-stack {
+    gap: 0.9rem;
+  }
+
+  .sc-slot {
+    position: sticky;
+    top: calc(4.65rem + var(--i) * 0.38rem);
+    padding-bottom: 6.5vh;
+  }
+
+  .sc-slot:last-child {
+    padding-bottom: 0;
+  }
+
+  .sc-card {
+    display: flex;
+    flex-direction: column;
+    height: min(29.5rem, calc(100svh - 8.6rem));
+    border-radius: 1.25rem;
+  }
+
+  .sc-card__visual {
+    order: -1;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0.5rem 0.5rem 0;
+    border-radius: 0.9rem;
+  }
+
+  .sc-card__body {
+    flex: 0 0 auto;
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .sc-card__meta {
+    gap: 0.35rem 0.5rem;
+    font-size: 0.62rem;
+  }
+
+  .sc-card__count {
+    font-size: 0.82rem;
+  }
+
+  .sc-card__pill {
+    padding: 0.18rem 0.5rem;
+  }
+
+  .sc-card__type,
+  .sc-card__brief,
+  .sc-card__focus {
+    display: none;
+  }
+
+  .sc-card__client {
+    margin-top: 0.45rem;
+    font-size: 1.55rem;
+    line-height: 1.02;
+  }
+
+  .sc-card__title {
+    margin-top: 0.28rem;
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+
+  .sc-card__cta {
+    margin-top: 0.75rem;
+    padding: 0.42rem 0.42rem 0.42rem 0.9rem;
+    font-size: 0.78rem;
+    gap: 0.5rem;
+  }
+
+  .sc-card__arrow {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .sc-vf {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .sc-vf--tl,
+  .sc-vf--tr {
+    top: 0.7rem;
+  }
+
+  .sc-vf--bl,
+  .sc-vf--br {
+    bottom: 0.7rem;
+  }
+
+  .sc-vf--tl,
+  .sc-vf--bl {
+    left: 0.7rem;
+  }
+
+  .sc-vf--tr,
+  .sc-vf--br {
+    right: 0.7rem;
+  }
+
+  .sc-poster {
+    padding: 1.2rem 1.3rem;
+    font-size: 1.7rem;
+    background-size: 100% 1.8rem, 1.8rem 100%, auto;
+  }
+}
+
+@media (max-width: 819px) and (prefers-reduced-motion: reduce) {
+  .sc-stack {
+    gap: 0.9rem;
+  }
+
+  .sc-slot {
+    position: static;
+    padding-bottom: 0;
   }
 }

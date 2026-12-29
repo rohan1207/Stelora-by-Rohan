@@ -71,7 +71,7 @@ export default function Navbar() {
               <li key={link.href + link.label}>
                 <Link
                   href={link.href}
-                  className="whitespace-nowrap font-body text-[0.72rem] font-bold uppercase tracking-[0.14em] text-stelora-ink/80 transition-colors duration-200 hover:text-stelora-navy xl:text-[0.78rem] xl:tracking-[0.16em]"
+                  className="whitespace-nowrap font-body text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-stelora-ink/75 transition-colors duration-200 hover:text-stelora-navy xl:text-[0.78rem] xl:tracking-[0.12em]"
                 >
                   {link.label}
                 </Link>

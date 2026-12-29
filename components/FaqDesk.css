@@ -28,8 +28,8 @@
 }
 
 .fq-accent {
-  font-family: var(--font-hand), "Caveat", cursive;
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
   font-weight: 600;
   font-size: 1.15em;
   color: var(--stelora-navy);
@@ -84,14 +84,14 @@
   position: absolute;
   top: 0.4rem;
   left: 1rem;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 4rem;
   line-height: 1;
   color: var(--stelora-gold);
 }
 
 .fq-note blockquote {
-  font-family: var(--font-body), "Manrope", sans-serif;
+  font-family: var(--font-body), "Inter", sans-serif;
   font-size: 0.94rem;
   line-height: 1.7rem;
   color: var(--stelora-ink);
@@ -105,9 +105,10 @@
 }
 
 .fq-note__author {
-  font-family: var(--font-hand), "Caveat", cursive;
-  font-size: 1.6rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--stelora-navy);
 }
 
@@ -143,7 +144,7 @@
   border-radius: 999px;
   background: var(--stelora-navy);
   color: var(--stelora-cream);
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -188,7 +189,7 @@
 }
 
 .fq-q__no {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--stelora-muted);
@@ -196,7 +197,7 @@
 }
 
 .fq-q__text {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.08rem, 1.8vw, 1.4rem);
   font-weight: 600;
   line-height: 1.25;

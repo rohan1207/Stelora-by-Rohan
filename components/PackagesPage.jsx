@@ -519,6 +519,24 @@ export default function PackagesPageView() {
             </a>
           </div>
 
+          <div className="pkg-compare-cards">
+            {PACKAGE_COMPARE.columns.map((col) => (
+              <article
+                key={col.id}
+                className={`pkg-compare-card${col.highlight ? " is-highlight" : ""}`}
+              >
+                <h3>{col.label}</h3>
+                <ul>
+                  {PACKAGE_COMPARE.rows.map((row) => (
+                    <li key={row.feature}>
+                      <span>{row.feature}</span>
+                      <CellValue value={row.values[col.id]} />
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
           <div className="pkg-table-wrap">
             <table className="pkg-table">
               <thead>

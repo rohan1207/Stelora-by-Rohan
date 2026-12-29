@@ -32,7 +32,7 @@
 }
 
 .km-word {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(2.4rem, 6.4vw, 5.6rem);
   font-weight: 700;
   line-height: 1.05;

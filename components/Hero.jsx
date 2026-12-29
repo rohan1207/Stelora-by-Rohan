@@ -27,10 +27,14 @@ export default function Hero() {
   const [ticketTorn, setTicketTorn] = useState(false);
   const [ticketHover, setTicketHover] = useState(false);
   const [phoneTicket, setPhoneTicket] = useState(false);
+  const [phoneStage, setPhoneStage] = useState(false);
   const idleTimerRef = useRef(null);
 
   useEffect(() => {
-    const sync = () => setPhoneTicket(window.innerWidth < 640);
+    const sync = () => {
+      setPhoneTicket(window.innerWidth < 820);
+      setPhoneStage(window.innerWidth < 820);
+    };
     sync();
     window.addEventListener("resize", sync);
     return () => {
@@ -88,24 +92,24 @@ export default function Hero() {
         <LanyardMount
           position={[0, 0, 20]}
           gravity={[0, -40, 0]}
-          fov={20}
-          offset={[-5.1, 0.15, 0]}
-          ropeLength={0.7}
+          fov={phoneStage ? 27 : 20}
+          offset={phoneStage ? [-1.7, 0.48, 0] : [-5.1, 0.15, 0]}
+          ropeLength={phoneStage ? 0.56 : 0.7}
           cardLayout="founder"
           frontImage="/founder.jpeg"
           backImage="/logo.webp"
           imageFit="cover"
-          lanyardWidth={0.42}
+          lanyardWidth={phoneStage ? 0.52 : 0.42}
         />
       </div>
 
       <IdCardDragHint visible={cardIdle} />
 
       <div className="pointer-events-none relative z-20 mx-auto h-auto w-full max-w-7xl px-4 pb-10 pt-2 md:h-full md:px-8 md:pb-0 md:pt-[5.25rem]">
-        <div className="relative flex w-full flex-col items-center gap-5 md:block md:h-[calc(100svh-5.25rem)] md:gap-0">
+        <div className="hero-stack relative flex w-full flex-col items-center gap-5 md:block md:h-[calc(100svh-5.25rem)] md:gap-0">
           {/* Music card — upper center */}
           <motion.div
-            className="pointer-events-auto relative z-20 w-[min(260px,72vw)] rotate-[2deg] md:absolute md:left-1/2 md:top-[2%] md:w-auto md:-translate-x-1/2 md:rotate-[3deg]"
+            className="hero-music pointer-events-auto relative z-20 w-[min(260px,72vw)] rotate-[2deg] md:absolute md:left-1/2 md:top-[2%] md:w-auto md:-translate-x-1/2 md:rotate-[3deg]"
             {...fade(0.15, { rotate: 3 })}
           >
             <MusicCard />
@@ -114,7 +118,7 @@ export default function Hero() {
           {/* Plant — left of brand; base tilt + hover motion */}
           <motion.div
             data-hero-plant
-            className="pointer-events-auto relative z-40 w-[min(88px,26vw)] origin-bottom self-start pl-2 md:absolute md:left-[16%] md:top-[9%] md:w-[180px] md:pl-0 lg:left-[18%]"
+            className="pointer-events-auto relative z-40 w-[min(88px,26vw)] origin-bottom self-start pl-2 md:absolute md:left-[16%] md:top-[1.5%] md:w-[180px] md:pl-0 lg:left-[18%]"
             initial={{ opacity: 0, y: 16, rotate: -8 }}
             animate={{ opacity: 1, y: 0, rotate: -8 }}
             whileHover={{ scale: 1.07, rotate: -14 }}
@@ -132,14 +136,14 @@ export default function Hero() {
           {/* Mood board — top right (pinned polaroids), shifted up */}
           <motion.div
             data-hero-mood
-            className="pointer-events-auto relative z-20 origin-top-right scale-[0.88] md:absolute md:right-[-8%] md:top-[3%] md:scale-100 lg:right-[-5%]"
+            className="pointer-events-auto relative z-20 origin-top-right scale-[0.88] md:absolute md:right-[-11%] md:top-[-1.5%] md:scale-100 lg:right-[-8%]"
             {...fade(0.2)}
           >
             <MoodCollage />
           </motion.div>
 
           {/* Center brand */}
-          <div className="pointer-events-none relative z-30 w-full max-w-[960px] text-center md:absolute md:left-1/2 md:top-[48%] md:w-[min(960px,94vw)] md:-translate-x-1/2 md:-translate-y-1/2">
+          <div className="hero-brand-block pointer-events-none relative z-30 w-full max-w-[960px] text-center md:absolute md:left-1/2 md:top-[48%] md:w-[min(960px,94vw)] md:-translate-x-1/2 md:-translate-y-1/2">
             <motion.h1
               id="hero-brand"
               className="pointer-events-auto flex flex-col items-center justify-center gap-1 font-display md:gap-2"
@@ -148,21 +152,21 @@ export default function Hero() {
               <span className="sr-only">Stelora Media</span>
               <ClientOnly
                 fallback={
-                  <span className="mx-auto block max-w-full font-display font-extrabold leading-none tracking-[-0.04em] text-[#1A307B] [font-size:clamp(2.35rem,14vw,7rem)]">
+                  <span className="mx-auto block max-w-full font-display font-extrabold leading-none tracking-[-0.04em] text-[#1A307B] [font-size:clamp(2.45rem,12.6vw,7rem)] md:[font-size:clamp(2.35rem,14vw,7rem)]">
                     STELORA
                   </span>
                 }
               >
                 <FuzzyText
-                  fontSize="clamp(2.35rem, 14vw, 7rem)"
+                  fontSize={phoneStage ? "clamp(2.45rem, 12.6vw, 3.35rem)" : "clamp(2.35rem, 14vw, 7rem)"}
                   fontWeight={800}
-                  fontFamily='"Space Grotesk", sans-serif'
+                  fontFamily='"Plus Jakarta Sans", sans-serif'
                   color="#1A307B"
                   baseIntensity={0.14}
                   hoverIntensity={0.42}
                   enableHover
-                  fuzzRange={22}
-                  letterSpacing={3}
+                  fuzzRange={phoneStage ? 16 : 22}
+                  letterSpacing={phoneStage ? 1.5 : 3}
                   className="mx-auto block max-w-full"
                 >
                   STELORA
@@ -170,21 +174,21 @@ export default function Hero() {
               </ClientOnly>
               <ClientOnly
                 fallback={
-                  <span className="mx-auto block max-w-full font-display font-extrabold leading-none tracking-[-0.04em] text-[#1A307B] [font-size:clamp(2.35rem,14vw,7rem)]">
+                  <span className="mx-auto block max-w-full font-display font-extrabold leading-none tracking-[-0.04em] text-[#1A307B] [font-size:clamp(2.45rem,12.6vw,7rem)] md:[font-size:clamp(2.35rem,14vw,7rem)]">
                     MEDIA
                   </span>
                 }
               >
                 <FuzzyText
-                  fontSize="clamp(2.35rem, 14vw, 7rem)"
+                  fontSize={phoneStage ? "clamp(2.45rem, 12.6vw, 3.35rem)" : "clamp(2.35rem, 14vw, 7rem)"}
                   fontWeight={800}
-                  fontFamily='"Space Grotesk", sans-serif'
+                  fontFamily='"Plus Jakarta Sans", sans-serif'
                   color="#1A307B"
                   baseIntensity={0.14}
                   hoverIntensity={0.42}
                   enableHover
-                  fuzzRange={22}
-                  letterSpacing={3}
+                  fuzzRange={phoneStage ? 16 : 22}
+                  letterSpacing={phoneStage ? 1.5 : 3}
                   className="mx-auto block max-w-full"
                 >
                   MEDIA
@@ -192,13 +196,13 @@ export default function Hero() {
               </ClientOnly>
             </motion.h1>
             <motion.p
-              className="mt-3 font-display text-[clamp(0.68rem,3.4vw,1rem)] font-bold uppercase tracking-[0.18em] text-stelora-ink md:mt-4 md:tracking-[0.22em]"
+              className="mt-3 font-display text-[clamp(0.68rem,3.4vw,0.95rem)] font-semibold uppercase tracking-[0.16em] text-stelora-ink md:mt-4 md:tracking-[0.2em]"
               {...fade(0.35)}
             >
               We bring brands into focus.
             </motion.p>
             <motion.p
-              className="mx-auto mt-3 max-w-[34rem] px-2 font-body text-[0.8rem] font-medium leading-relaxed text-stelora-muted md:text-[0.92rem]"
+              className="mx-auto mt-3 max-w-[34rem] px-2 font-body text-[0.82rem] font-normal leading-relaxed text-stelora-muted md:text-[0.95rem]"
               {...fade(0.4)}
             >
               Strategy, storytelling, design and performance marketing for brands that want to be
@@ -226,13 +230,13 @@ export default function Hero() {
 
           {/* Folder — bottom left */}
           <motion.div
-            className="pointer-events-auto relative z-40 overflow-visible rotate-[-4deg] md:absolute md:bottom-[8%] md:left-44 lg:left-52"
+            className="hero-folder pointer-events-auto relative z-40 overflow-visible rotate-[-4deg] md:absolute md:bottom-[8%] md:left-44 lg:left-52"
             {...fade(0.4, { rotate: -4 })}
           >
             <div className="-m-4 overflow-visible p-4 md:-m-12 md:p-12">
               <Folder
                 color="#1A307B"
-                size={1.18}
+                size={phoneStage ? 0.64 : 1.18}
                 items={[
                   <span key="marketing" className="px-1 text-center font-display text-[9px] font-bold uppercase leading-tight tracking-[0.08em] text-[#1A307B]">
                     Marketing
@@ -250,7 +254,7 @@ export default function Hero() {
 
           {/* Tear ticket — vintage admit ticket */}
           <motion.div
-            className="ticket-hero pointer-events-auto relative z-30 w-[min(300px,92vw)] origin-bottom scale-[0.92] md:absolute md:bottom-[5%] md:left-[44%] md:w-[min(320px,58vw)] md:-translate-x-1/2 md:scale-[0.8] lg:scale-[0.84]"
+            className="ticket-hero hero-ticket pointer-events-auto relative z-30 w-[min(300px,92vw)] origin-bottom scale-[0.92] md:absolute md:bottom-[5%] md:left-[44%] md:w-[min(320px,58vw)] md:-translate-x-1/2 md:scale-[0.8] lg:scale-[0.84]"
             {...fade(0.5, { rotate: -3 })}
             onMouseEnter={() => setTicketHover(true)}
             onMouseLeave={() => setTicketHover(false)}
@@ -279,9 +283,9 @@ export default function Hero() {
                 orientation="horizontal"
                 scrim
                 imageRadius={6}
-                width={phoneTicket ? 340 : 480}
-                height={phoneTicket ? 160 : 200}
-                stubSize={108}
+                width={phoneTicket ? 232 : 480}
+                height={phoneTicket ? 110 : 200}
+                stubSize={phoneTicket ? 70 : 108}
                 radius={12}
                 holes={11}
                 holeSize={5}
@@ -330,28 +334,6 @@ export default function Hero() {
               </ClientOnly>
 
               <TicketTearHint visible={!ticketTorn && ticketHover} />
-            </div>
-          </motion.div>
-
-          {/* Terminal */}
-          <motion.div
-            data-hero-terminal
-            className="pointer-events-auto relative z-20 w-full max-w-[280px] rotate-[2deg] md:absolute md:bottom-[4%] md:left-auto md:right-[30%] md:w-[min(280px,70vw)]"
-            {...fade(0.55, { rotate: 2 })}
-          >
-            <div className="overflow-hidden rounded-xl border border-stelora-line bg-stelora-surface/95 shadow-[0_12px_28px_rgba(12,22,56,0.1)] backdrop-blur-sm">
-              <div className="flex items-center gap-1.5 border-b border-stelora-line bg-[#efece4] px-2.5 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-                <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-                <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-                <span className="ml-2 font-mono text-[9px] text-stelora-muted">stelora — zsh</span>
-              </div>
-              <pre className="overflow-x-auto p-2.5 font-mono text-[9px] leading-relaxed text-stelora-ink sm:text-[10px]">
-{`~ $ whoami
-Pune · Pan-India · Global
-~ $ ls services/
-social/ ads/ seo/ brand/ web/`}
-              </pre>
             </div>
           </motion.div>
 

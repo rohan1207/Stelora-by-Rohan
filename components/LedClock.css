@@ -49,7 +49,7 @@
 .led-clock__ghost,
 .led-clock__digits {
   grid-area: 1 / 1;
-  font-family: "Share Tech Mono", "Space Grotesk", ui-monospace, monospace;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
   font-size: 1.05rem;
   font-weight: 400;
   letter-spacing: 0.04em;

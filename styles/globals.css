@@ -19,9 +19,10 @@
   --stelora-night-2: #13215a;
   --stelora-gold: #e8a23a;
   --stelora-gold-soft: #f6d9a6;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Manrope", sans-serif;
-  --font-hand: "Caveat", cursive;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  /* Legacy token — the handwritten accent is retired; resolves to the display face. */
+  --font-hand: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
 }
 
 *,
@@ -51,8 +52,64 @@ body {
   background-size: 26px 26px;
   color: var(--stelora-ink);
   font-family: var(--font-body);
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* One type voice sitewide: no slanted text, anywhere. */
+em,
+i,
+cite,
+dfn,
+address,
+var {
+  font-style: normal;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-feature-settings: normal;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* Accent phrase inside a heading: same face, lighter weight — no script, no slant. */
+:is(
+  .stelora-heading,
+  .cs-head,
+  .sc-head,
+  .bm-head,
+  .fq-side,
+  .wi-head__title,
+  .instr-dials,
+  .services-showcase__title,
+  .finder-desk__heading,
+  .pkg-hero,
+  .contact-desk,
+  .cs-hero,
+  .cs-cta__left,
+  .tp-hero,
+  .tp-cta__title
+) :is(em, [class$="__accent"]) {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1em;
+  letter-spacing: -0.03em;
+  color: #4a5fa8;
+  opacity: 1;
+}
+
+.band-dark :is(em, [class$="__accent"]) {
+  color: var(--stelora-gold-soft);
 }
 
 ::selection {
@@ -99,8 +156,10 @@ img {
 }
 
 .band-dark .stelora-sticker {
-  background: var(--stelora-cream);
-  color: var(--stelora-navy);
+  background: rgba(255, 244, 224, 0.08);
+  border-color: rgba(255, 244, 224, 0.22);
+  color: var(--stelora-cream);
+  box-shadow: none;
 }
 
 /* Premium pill button + glass shine (L → R) */
@@ -127,7 +186,7 @@ img {
     border-radius: 9999px;
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     transition:
       background-color 0.35s ease,

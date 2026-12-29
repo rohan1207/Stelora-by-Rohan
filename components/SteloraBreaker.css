@@ -43,7 +43,7 @@
 }
 
 .stelora-breaker__stat-label {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -52,7 +52,7 @@
 }
 
 .stelora-breaker__stat-value {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -74,7 +74,7 @@
   border-radius: 999px;
   background: #fff;
   padding: 0.4rem 0.85rem;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -131,7 +131,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -159,7 +159,7 @@
 }
 
 .stelora-breaker__countdown-num {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: clamp(3.5rem, 12vw, 6rem);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -175,8 +175,7 @@
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: rgba(247, 245, 239, 0.55);
-  backdrop-filter: blur(6px);
+  background: transparent;
 }
 
 .stelora-breaker__replay-stack {
@@ -217,7 +216,7 @@
   border-radius: 999px;
   background: var(--sb-navy);
   padding: 0.7rem 1.65rem;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;

@@ -9,7 +9,7 @@ const TOTAL = SELECTED_CASES.length;
 function useStacking() {
   const [stack, setStack] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 820px) and (prefers-reduced-motion: no-preference)");
+    const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const sync = () => setStack(mq.matches);
     sync();
     mq.addEventListener?.("change", sync);

@@ -1,5 +1,5 @@
 /**
- * About-style Caveat label used sitewide for section consistency.
+ * Small uppercase eyebrow label used sitewide for section consistency.
  * `index` adds a small chapter number (homepage rhythm).
  */
 export default function SectionSticker({

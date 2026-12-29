@@ -391,19 +391,15 @@ export default function ContactDesk() {
                   />
                 </label>
 
-                <label
-                  className="contact-desk__field"
-                  style={{ alignItems: "flex-start", gap: "0.65rem", cursor: "pointer" }}
-                >
+                <label className="contact-desk__field contact-desk__consent">
                   <input
                     type="checkbox"
                     name="consent"
                     required
                     checked={form.consent}
                     onChange={onChange("consent")}
-                    style={{ marginTop: "0.2rem", accentColor: "#1A307B" }}
                   />
-                  <span style={{ fontSize: "0.78rem", lineHeight: 1.45, color: "inherit" }}>
+                  <span>
                     I consent to be contacted by Stelora Media about this enquiry.
                   </span>
                 </label>

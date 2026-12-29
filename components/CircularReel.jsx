@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -9,7 +10,7 @@ const CircularCarousel = dynamic(() => import("@/components/CircularCarousel"), 
   ssr: false,
   loading: () => (
     <div className="flex h-full items-center justify-center font-body text-sm text-stelora-muted">
-      Loading carousels…
+      Loading creatives…
     </div>
   ),
 });
@@ -73,36 +74,49 @@ const RING_ITEMS = [
 ];
 
 /**
- * Carousel orbit — circular ring of campaign creative frames.
+ * Creatives orbit — circular gallery of campaign frames.
+ * Replaces the frames-in-motion strip on the homepage.
  */
 export default function CircularReel() {
+  const [cardWidth, setCardWidth] = useState(250);
+
+  useEffect(() => {
+    const sync = () => {
+      const phone = window.innerWidth < 820;
+      setCardWidth(phone ? Math.round(Math.min(196, window.innerWidth * 0.52)) : 250);
+    };
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, []);
+
   return (
     <section
-      id="carousels"
+      id="creatives"
       data-scroll-dwell
       className="relative"
       style={{ height: "158svh" }}
-      aria-labelledby="carousels-heading"
+      aria-labelledby="creatives-heading"
     >
       <div className="sticky top-0 flex h-[100svh] max-h-[100svh] flex-col overflow-hidden">
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center px-5 pt-6 text-center md:px-8 md:pt-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center px-5 pt-8 text-center md:px-8 md:pt-10">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65 }}
           >
-            <SectionSticker center>Carousels</SectionSticker>
+            <SectionSticker center>Creatives</SectionSticker>
           </motion.div>
           <motion.h2
-            id="carousels-heading"
+            id="creatives-heading"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.05 }}
             className="stelora-heading stelora-heading--lg"
           >
-            Designed to swipe. Built to communicate.
+            Frames in motion.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -111,8 +125,8 @@ export default function CircularReel() {
             transition={{ duration: 0.65, delay: 0.1 }}
             className="stelora-lede stelora-lede--center max-w-md"
           >
-            From finance explainers and education to culture-led humour and premium lifestyle
-            storytelling, explore our multi-frame creative work.
+            A selection of the campaigns, short-form videos, editorial designs and visual systems
+            we have developed with our clients.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 8 }}
@@ -121,18 +135,18 @@ export default function CircularReel() {
             transition={{ duration: 0.55, delay: 0.15 }}
             className="mt-4"
           >
-            <Link href="/case-studies" className="btn-pill btn-pill-outline px-6 py-2.5 text-[0.65rem]">
+            <Link href="/case-studies" className="btn-pill btn-pill-primary px-6 py-2.5 text-[0.65rem]">
               <span>View more</span>
               <span aria-hidden>→</span>
             </Link>
           </motion.div>
         </div>
 
-        <div className="circular-reel__stage relative z-10 min-h-0 w-full flex-1">
+        <div className="circular-reel__stage relative z-10 min-h-0 w-full flex-1 pb-4">
           <ClientOnly
             fallback={
               <div className="flex h-full items-center justify-center font-body text-sm text-stelora-muted">
-                Loading carousels…
+                Loading creatives…
               </div>
             }
           >
@@ -140,7 +154,7 @@ export default function CircularReel() {
               items={RING_ITEMS}
               preset="cylinder"
               intro="rise"
-              cardWidth={250}
+              cardWidth={cardWidth}
               aspectRatio={0.9}
               gap={32}
               speed={11}

@@ -31,7 +31,7 @@ function StickerArt({ id }) {
       return (
         <svg viewBox="0 0 120 44" className="orbit-sticker__svg orbit-sticker__svg--wide" aria-hidden>
           <rect x="2" y="2" width="116" height="40" rx="20" fill="#1a307b" />
-          <text x="60" y="28" textAnchor="middle" fill="#fff4e0" fontSize="13" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+          <text x="60" y="28" textAnchor="middle" fill="#fff4e0" fontSize="13" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             ON BRAND
           </text>
         </svg>
@@ -91,7 +91,7 @@ function StickerArt({ id }) {
             d="M4 22c12-14 24-14 36 0s24 14 36 0 24-14 36 0v10H4V22z"
             opacity="0.92"
           />
-          <text x="50" y="16" textAnchor="middle" fill="#fff4e0" fontSize="9" fontWeight="700" fontFamily="Space Grotesk, sans-serif" letterSpacing="0.12em">
+          <text x="50" y="16" textAnchor="middle" fill="#fff4e0" fontSize="9" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif" letterSpacing="0.12em">
             CREATIVE
           </text>
         </svg>
